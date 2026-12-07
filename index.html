@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/deck.css" />
 </head>
 <body>
   <a class="skip-link" href="#apa-itu">Langsung ke materi</a>
@@ -33,6 +34,10 @@
         <a href="#keamanan">Keamanan</a>
         <a href="#langkah">Langkah</a>
       </nav>
+      <button class="nav-slide-btn" type="button" data-slide-mode title="Tampilkan materi sebagai slide presentasi layar penuh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10 7.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+        <span>Mode Slide</span>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-label="Buka menu navigasi">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -72,6 +77,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
               Langkah Pengembangan
             </a>
+            <button class="btn btn-ghost" type="button" data-slide-mode>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10 7.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+              Tampilkan sebagai Slide
+            </button>
           </div>
           <nav class="hero-toc" aria-label="Daftar isi singkat">
             <a href="#apa-itu"><b>01</b>Apa itu Vibe Coding</a>
@@ -1278,5 +1287,6 @@ db.<span class="fn">query</span>(
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/deck.js"></script>
 </body>
 </html>

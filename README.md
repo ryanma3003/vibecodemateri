@@ -4,6 +4,21 @@ Materi workshop vibe coding berbentuk halaman statis (HTML + CSS + JavaScript mu
 tanpa framework, tanpa build step) sehingga bisa langsung di-hosting di **GitHub Pages**,
 **Netlify**, maupun **Vercel**.
 
+## Mode Slide (Presentasi Layar Penuh)
+
+Selain mode baca (scroll), tersedia **Mode Slide** untuk ditampilkan ke peserta lewat
+proyektor / layar besar:
+
+- Tombol **Mode Slide** di navbar (atau tombol *"Tampilkan sebagai Slide"* di hero).
+- 27 slide berisi materi yang **dipadatkan** (kalimat diringkas, teks diperbesar).
+- Slide **bergeser ke samping** saat Next/Prev (masuk dari kanan, keluar ke kiri).
+- Otomatis masuk **layar penuh** saat dibuka (jika browser mengizinkan; bisa gagal senyap
+  di dalam iframe).
+- Pintasan keyboard: `→` / `Spasi` berikutnya · `←` sebelumnya · `Home` / `End` awal/akhir ·
+  `F` layar penuh · `O` daftar slide · `Esc` keluar fullscreen lalu keluar slide.
+- **Swipe** kiri/kanan di layar sentuh.
+- Tombol **Daftar Slide** (ikon petak) untuk melompat ke bagian mana pun.
+
 ## Isi Materi
 
 | Bagian | Materi |
@@ -16,6 +31,7 @@ tanpa framework, tanpa build step) sehingga bisa langsung di-hosting di **GitHub
 | 05 | Master prompt praktik: landing (hero, product, microblog, footer) + admin CRUD + localStorage |
 | 06 | Keamanan vibe coding: XSS, secrets, localStorage, injection, dependensi + checklist interaktif |
 | 07 | Langkah end-to-end: akun GitHub → akun deploy → akun AI → prompting → upload → deploy → iterasi |
+| Mode Slide | 27 slide presentasi yang memuat seluruh bagian di atas dalam versi ringkas |
 
 ## Struktur File
 
@@ -23,7 +39,9 @@ tanpa framework, tanpa build step) sehingga bisa langsung di-hosting di **GitHub
 vibe-coding-workshop/
 ├── index.html      # seluruh materi (single page, scroll halus)
 ├── css/style.css   # tema "Midnight Studio"
+├── css/deck.css    # mode slide: overlay, transisi geser, tipografi besar
 ├── js/main.js      # navigasi, tombol salin, checklist localStorage, animasi
+├── js/deck.js      # data 27 slide + engine presentasi (geser, keyboard, swipe, fullscreen)
 └── README.md
 ```
 
