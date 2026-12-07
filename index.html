@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Coding Workshop — Dari Ide ke Website dengan AI</title>
+  <meta name="description" content="Materi workshop vibe coding: konsep, evolusi developer, AI agent dan istilah penting (Model, MCP, Harness), prompt yang baik, praktik membuat web showcase, keamanan, sampai langkah deploy ke GitHub Pages, Vercel, dan Netlify." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5cf6'/%3E%3Cpath d='M36 10 18 36h12l-4 18 20-28H32z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#apa-itu">Langsung ke materi</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </span>
+        Vibe<span class="alt">Coding</span>&nbsp;Workshop
+      </a>
+      <nav class="nav-links" aria-label="Navigasi materi">
+        <a href="#apa-itu">Apa itu?</a>
+        <a href="#evolusi">Evolusi</a>
+        <a href="#agent-istilah">Agent &amp; Istilah</a>
+        <a href="#prompt-baik">Prompt Baik</a>
+        <a href="#praktik">Praktik</a>
+        <a href="#keamanan">Keamanan</a>
+        <a href="#langkah">Langkah</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Buka menu navigasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HALAMAN JUDUL / HERO ================= -->
+    <section class="hero" id="halaman-judul">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <div class="orb a"></div>
+        <div class="orb b"></div>
+        <div class="orb c"></div>
+      </div>
+      <div class="container">
+        <div class="hero-inner">
+          <span class="chip"><span class="dot"></span> Materi Workshop · Edisi Full-Stack</span>
+          <h1>Dari Ide ke Website,<br /><span class="grad-text">Cukup dengan Vibe.</span></h1>
+          <p class="lead">
+            Workshop ini menuntunmu membangun dan menerbitkan website nyata dengan bantuan
+            AI Agent — tanpa harus menulis setiap baris kode. Pelajari konsepnya, kuasai
+            promptnya, jaga keamanannya, lalu terbitkan ke internet hari ini juga.
+          </p>
+          <div class="hero-meta">
+            <span class="chip">Durasi ± 90 menit</span>
+            <span class="chip">Level: Pemula – Menengah</span>
+            <span class="chip">Prasyarat: laptop, browser, akun email</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apa-itu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Mulai Belajar
+            </a>
+            <a class="btn btn-ghost" href="#langkah">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Langkah Pengembangan
+            </a>
+          </div>
+          <nav class="hero-toc" aria-label="Daftar isi singkat">
+            <a href="#apa-itu"><b>01</b>Apa itu Vibe Coding</a>
+            <a href="#evolusi"><b>02</b>Evolusi Developer</a>
+            <a href="#agent-istilah"><b>03</b>AI Agent &amp; Istilah</a>
+            <a href="#prompt-baik"><b>04</b>Prompt yang Baik</a>
+            <a href="#praktik"><b>05</b>Prompt Praktik Web</a>
+            <a href="#keamanan"><b>06</b>Keamanan</a>
+            <a href="#langkah"><b>07</b>Langkah Deploy</a>
+          </nav>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll</div>
+    </section>
+
+    <!-- ================= 01 · APA ITU VIBE CODING ================= -->
+    <section class="materi" id="apa-itu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">01 · Konsep Dasar</span>
+          <h2>Apa itu <span class="grad-text">Vibe Coding</span>?</h2>
+          <p class="lead">
+            Cara membangun perangkat lunak di mana kamu menggambarkan <em>apa yang ingin dibangun</em>
+            dalam bahasa sehari-hari, dan AI yang menuliskan kodenya.
+          </p>
+        </div>
+
+        <blockquote class="quote-block reveal">
+          <p>
+            "There's a new kind of coding I call 'vibe coding', where you fully give in to the
+            vibes, embrace exponentials, and forget that the code even exists."
+          </p>
+          <p class="origin">
+            — "Ada jenis ngoding baru yang saya sebut vibe coding: kamu menyerah sepenuhnya pada
+            vibe, merangkul pertumbuhan eksponensial AI, dan berhenti memikirkan kode itu sendiri."
+          </p>
+          <cite>Andrej Karpathy — co-founder OpenAI, mantan direktur AI Tesla · di X (Twitter), Februari 2025</cite>
+        </blockquote>
+
+        <p class="body-text reveal">
+          Istilah ini meledak popularitasnya dan bahkan dipilih sebagai <strong>Word of the Year 2025</strong>
+          oleh Collins Dictionary. Intinya bukan sekadar "pakai AI untuk ngoding" — itu sudah terjadi
+          sejak autocomplete. Vibe coding adalah <strong>pergeseran peran</strong>: kamu berhenti menjadi
+          pengetik kode dan mulai menjadi <strong>pengarah produk</strong>. Kamu bicara <em>intent</em>
+          ("buatkan filter pencarian di daftar produk"), bukan <em>implementasi</em>
+          ("tambahkan event listener keyup pada input#search, lalu filter array objek...").
+        </p>
+
+        <div class="grid grid-2 reveal">
+          <div class="card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+            <h4><span class="tag">Cara lama</span> Konvensional</h4>
+            <ul>
+              <li>Menulis kode baris demi baris, karakter demi karakter</li>
+              <li>Mencari solusi di dokumentasi, forum, dan Stack Overflow</li>
+              <li>Debugging manual: baca log, tebak penyebab, coba ulang</li>
+              <li>Ide butuh berhari-hari sebelum "kelihatan bentuknya"</li>
+            </ul>
+          </div>
+          <div class="card tint-violet">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+            <h4><span class="tag">Cara baru</span> Vibe Coding</h4>
+            <ul>
+              <li>Menjelaskan tujuan dan konteks dalam bahasa natural</li>
+              <li>AI Agent menulis, menjalankan, dan memperbaiki kode</li>
+              <li>Kamu me-review hasilnya, lalu memberi umpan balik</li>
+              <li>Prototipe hidup dalam hitungan menit hingga jam</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Tiga ciri khas vibe coding</h3>
+        <div class="grid grid-3 reveal">
+          <div class="card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <h4>Bahasa natural sebagai antarmuka</h4>
+            <p>Prompt, bukan sintaks, menjadi cara utama "memprogram". Semakin jelas kamu bicara, semakin bagus hasilnya.</p>
+          </div>
+          <div class="card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></span>
+            <h4>Iterasi super cepat</h4>
+            <p>Bangun → lihat hasil → kasih masukan → ulangi. Lingkaran umpan balik yang tadinya berhari-hari kini berjalan dalam hitungan menit.</p>
+          </div>
+          <div class="card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></span>
+            <h4>Fokus pada hasil, bukan mekanik</h4>
+            <p>Energi bergeser dari "bagaimana menulisnya" ke "apakah ini yang user butuhkan": desain, alur, dan pengalaman.</p>
+          </div>
+        </div>
+
+        <div class="callout warn reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+          <p><strong>Vibe coding bukan "ngoding asal-asalan".</strong> Karpathy menggambarkannya santai
+          untuk proyek pribadi — tapi kamu tetap bertanggung jawab atas apa yang diterbitkan. AI bisa
+          salah, bisa mengarang, bisa menghasilkan kode yang tidak aman. Membaca dan menilai kode
+          hasil AI adalah bagian yang tidak boleh dilewati (kita bedah tuntas di Bagian 06).</p>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Kapan cocok, kapan perlu hati-hati</h3>
+        <div class="grid grid-2 reveal">
+          <div class="card tint-green">
+            <h4>Pas ideal untuk</h4>
+            <ul>
+              <li>Prototipe, demo, dan proyek showcase seperti yang kita bangun hari ini</li>
+              <li>Landing page, company profile, microblog, tools internal</li>
+              <li>Aplikasi tanpa data sensitif dan tanpa transaksi uang</li>
+              <li>Belajar: cara tercepat memahami teknologi baru adalah membangunnya</li>
+            </ul>
+          </div>
+          <div class="card tint-amber">
+            <h4>Perlu proses ketat</h4>
+            <ul>
+              <li>Sistem yang menyentuh uang, kesehatan, atau data pribadi pengguna</li>
+              <li>Kode production tim besar dengan standar dan audit keamanan</li>
+              <li>Integrasi pembayaran, otentikasi, dan izin akses pengguna</li>
+              <li>Bahkan di sini vibe coding tetap dipakai — hanya saja review manusia jadi wajib</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 · EVOLUSI DEVELOPER ================= -->
+    <section class="materi alt" id="evolusi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">02 · Evolusi</span>
+          <h2>Perjalanan Developer: dari Punch Card ke AI Agent</h2>
+          <p class="lead">
+            Vibe coding tidak muncul dari ruang kosong. Ia adalah puncak dari 70 tahun upaya manusia
+            membuat "berbicara dengan komputer" semakin mirip berbicara dengan manusia.
+          </p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="tl-item">
+            <span class="tl-year">1950–1960an</span>
+            <h4>Era Bahasa Mesin &amp; Assembly</h4>
+            <p>Programmer menulis instruksi biner dan mnemonic yang dibaca langsung oleh hardware —
+            lewat kartu berlubang. Menambahkan satu fitur kecil berarti membaca dan mengubah
+            ratusan baris manual.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1960–1970an</span>
+            <h4>Bahasa Tingkat Tinggi</h4>
+            <p>FORTRAN, COBOL, dan C memungkinkan manusia menulis logika ("hitung gaji karyawan")
+            lalu compiler yang menerjemahkannya ke mesin. Abstraksi pertama yang besar.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1980–1990an</span>
+            <h4>OOP, IDE &amp; Software Tim</h4>
+            <p>Smalltalk, C++, dan Java membawa object-oriented programming; IDE seperti Visual Studio
+            menambahkan editor pintar. Software skala besar kini bisa dikelola tim.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1990–2000an</span>
+            <h4>Era Web &amp; Budaya Open Source</h4>
+            <p>HTML/CSS/JavaScript, LAMP, dan Linux membuka internet bagi semua orang. Forum dan
+            dokumentasi online — lalu Stack Overflow (2008) — melahirkan kebiasaan
+            "cari, salin, sesuaikan".</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2010an</span>
+            <h4>Framework, Cloud &amp; Ekosistem Package</h4>
+            <p>React, Node.js, VS Code, dan GitHub mengubah cara kerja: developer makin sedikit
+            <em>menulis</em> dan makin banyak <em>merakit</em> jutaan package siap pakai (npm).</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2021</span>
+            <h4>AI Pair Programmer — GitHub Copilot</h4>
+            <p>Untuk pertama kalinya AI ikut "mengetik": suggestion baris demi baris muncul
+            otomatis di editor. Porsi kode yang diketik manual mulai menyusut.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2022</span>
+            <h4>Bicara dengan AI — ChatGPT</h4>
+            <p>Konversasi natural dengan LLM (ChatGPT, November 2022) menjadikan AI teman diskusi:
+            minta contoh kode, minta jelaskan error, minta refactor. Lalu hasilnya disalin kembali
+            ke editor.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2023–2024</span>
+            <h4>AI Menyatu di dalam IDE</h4>
+            <p>Cursor, Copilot Chat, dan Windsurf membuat AI membaca seluruh proyek, bukan satu
+            file. Prompt mulai menggantikan navigasi menu dan pencarian file.</p>
+          </div>
+          <div class="tl-item hot">
+            <span class="tl-year">2025</span>
+            <h4>Era AI Agent &amp; Lahirnya "Vibe Coding"</h4>
+            <p>Agent seperti Claude Code, OpenAI Codex, Gemini CLI, dan Z.ai mampu merencanakan,
+            mengedit banyak file, menjalankan perintah, dan mengoreksi dirinya. Karpathy mencetuskan
+            istilah <em>vibe coding</em> (Februari 2025) — dan dunia langsung mengadopsinya.</p>
+          </div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Gesernya ke mana?</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Aspek</th><th>Dulu</th><th>Sekarang (vibe coding)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cara menulis kode</td><td>Ketik manual, baris demi baris</td><td>Deskripsikan tujuan; AI menuliskannya</td></tr>
+              <tr><td>Sumber jawaban</td><td>Dokumentasi, forum, Stack Overflow</td><td>Tanya langsung ke AI agent, dapat jawaban terkontekstual</td></tr>
+              <tr><td>Waktu iterasi</td><td>Hari sampai minggu untuk prototipe</td><td>Menit sampai jam</td></tr>
+              <tr><td>Fokus energi</td><td>Sintaks, boilerplate, konfigurasi</td><td>Ide, desain produk, dan review kualitas</td></tr>
+              <tr><td>Skill paling bernilai</td><td>Menghafal API &amp; sintaks</td><td>Prompt yang jelas + kemampuan membaca &amp; menilai kode</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+          <p><strong>Developer tidak "hilang" — perannya naik level.</strong> AI mengambil alih bagian
+          <em>HOW</em> (implementasi), sementara manusia tetap memegang <em>WHAT</em> dan <em>WHY</em>
+          (keputusan produk, arsitektur, kualitas, dan keamanan). Semakin bagus AI, semakin bernilai
+          orang yang bisa menilai hasil AI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 · AI AGENT & ISTILAH ================= -->
+    <section class="materi" id="agent-istilah">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">03 · Ekosistem</span>
+          <h2>AI Agent &amp; Kamus Istilah Vibe Coding</h2>
+          <p class="lead">
+            Sebelum mulai praktik, samakan dulu bahasa. Apa bedanya chatbot dengan agent? Apa itu
+            Model, Harness, dan MCP yang sering disebut orang? Ini jawabannya.
+          </p>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Chatbot biasa vs AI Agent</h3>
+        <p class="body-text reveal">
+          <strong>Chatbot</strong> menjawab teks: kamu tanya, ia menjawab, selesai. <strong>AI Agent</strong>
+          menjawab dengan <em>aksi</em>: ia merencanakan langkah, memakai tools (membaca dan menulis file,
+          menjalankan perintah, membuka browser), melihat hasilnya, lalu mengoreksi diri sampai tujuan
+          tercapai. Kalau chatbot adalah konsultan yang memberi resep, agent adalah koki yang benar-benar
+          memasak di dapurmu.
+        </p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Aspek</th><th>Chatbot / Assistant biasa</th><th>AI Agent</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kerja utama</td><td>Menghasilkan teks &amp; kode untuk kamu salin</td><td>Menyelesaikan tugas ujung-ke-ujung di lingkungan kerja</td></tr>
+              <tr><td>Memakai tools</td><td>Terbatas / tidak ada</td><td>Baca-tulis file, terminal, browser, API eksternal</td></tr>
+              <tr><td>Banyak langkah</td><td>Satu jawaban per pertanyaan</td><td>Rencana → aksi → evaluasi → koreksi, berulang</td></tr>
+              <tr><td>Contoh produk</td><td>Chat AI di web/mobile</td><td>Claude Code, OpenAI Codex, Gemini CLI, agent di Z.ai</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Empat AI Assistant populer untuk vibe coding</h3>
+        <div class="grid grid-4 reveal">
+          <div class="card tint-violet">
+            <h4><span class="tag">Z.ai</span>Z.ai (GLM)</h4>
+            <ul>
+              <li><strong>Model:</strong> keluarga GLM — mis. GLM-4.6 dan penerusnya, yang diklaim kuat di agentic coding</li>
+              <li><strong>Produk:</strong> chat Z.ai, fitur agentic, dan API open platform</li>
+              <li><strong>Catatan:</strong> menyediakan bobot model terbuka, jadi bisa juga di-host sendiri</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4><span class="tag">OpenAI</span>ChatGPT</h4>
+            <ul>
+              <li><strong>Model:</strong> GPT-5 dan turunannya (rilis Agustus 2025)</li>
+              <li><strong>Produk:</strong> ChatGPT, canvas, agent Codex untuk coding, API</li>
+              <li><strong>Catatan:</strong> produk yang mempopulerkan LLM ke publik sejak November 2022</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Anthropic</span>Claude</h4>
+            <ul>
+              <li><strong>Model:</strong> keluarga Claude — mis. Sonnet 5.x dan Opus 4.5</li>
+              <li><strong>Produk:</strong> claude.ai, Claude Code (agent di terminal), API</li>
+              <li><strong>Catatan:</strong> pencipta protokol MCP (November 2024); sangat banyak dipakai untuk coding</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Google</span>Gemini</h4>
+            <ul>
+              <li><strong>Model:</strong> Gemini 3 (rilis November 2025)</li>
+              <li><strong>Produk:</strong> aplikasi Gemini, Gemini CLI, Google AI Studio, API</li>
+              <li><strong>Catatan:</strong> context window besar dan terintegrasi dengan ekosistem Google</li>
+            </ul>
+          </div>
+        </div>
+        <p class="body-text reveal" style="font-size:14px;color:var(--faint)">
+          Nama dan versi model berubah sangat cepat — angka di atas adalah titik yang dikenal luas,
+          bukan daftar "terbaru". Selalu cek situs resmi penyedia sebelum workshop dimulai, dan
+          pilih <strong>satu</strong> assistant sebagai andalan agar kamu hafal karakternya.
+        </p>
+
+        <h3 class="sub reveal"><span class="no">//</span>Kamus istilah: 12 kata yang wajib kamu pahami</h3>
+        <div class="grid grid-3 reveal">
+          <div class="card">
+            <h4><span class="tag">Model / LLM</span>Model (LLM)</h4>
+            <p>"Otak" AI: Large Language Model yang dilatih dari teks dalam jumlah masif sehingga bisa
+            memprediksi lanjutan teks — termasuk kode. GLM, GPT, Claude, dan Gemini adalah nama-nama
+            model. Kualitas model menentukan kualitas hasil.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Token</span>Token</h4>
+            <p>Satuan potongan teks yang dibaca model (kurang lebih 4 karakter atau potongan kata).
+            Panjang prompt, biaya API, dan batasan model semuanya dihitung dalam token. Bahasa
+            Indonesia umumnya sedikit lebih boros token daripada Inggris.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Context Window</span>Context Window</h4>
+            <p>"Ingatan kerja" model: jumlah maksimum teks yang bisa dilihatnya dalam satu percakapan
+            (diukur dalam token). Kalau obrolan melewatinya, konteks awal terpotong dan AI bisa
+            "lupa" kesepakatan lama. Percakapan panjang sebaiknya diringkas.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Prompt / Prompt Engineering</span>Prompt &amp; Prompt Engineering</h4>
+            <p>Prompt adalah instruksi yang kamu berikan; prompt engineering adalah seni menyusunnya
+            agar jelas, terstruktur, dan sukses direplikasi. Ini skill inti vibe coding — kita latih
+            di Bagian 04 dan 05.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">System Prompt</span>System Prompt</h4>
+            <p>Instruksi lapisan dasar yang mengatur kepribadian dan aturan AI <em>sebelum</em> percakapan
+            dimulai (ditulis oleh penyedia atau aplikasi). Kamu biasanya tidak melihatnya, tapi ia
+            ikut menentukan jawaban model.</p>
+          </div>
+          <div class="card tint-violet">
+            <h4><span class="tag">Harness</span>Harness</h4>
+            <p>Kerangka di sekeliling model: loop agent, daftar tools (terminal, file, browser),
+            sandbox, dan sistem izin. Analogi: model adalah mesin, <strong>harness adalah bodi, roda,
+            dan setir mobilnya</strong>. Claude Code, Gemini CLI, dan agent di Z.ai adalah harness —
+            mesinnya bisa saling ditukar. Model + harness = agent yang bisa benar-benar bekerja.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Tools / Function Calling</span>Tools &amp; Function Calling</h4>
+            <p>Kemampuan model meminta eksekusi fungsi eksternal: "baca file ini", "jalankan perintah
+            npm", "cari di web". Hasil eksekusi dikembalikan ke model untuk dipikirkan lagi. Tools
+            inilah yang membuat agent bisa bertindak, bukan cuma bicara.</p>
+          </div>
+          <div class="card tint-cyan">
+            <h4><span class="tag">MCP</span>MCP — Model Context Protocol</h4>
+            <p>Protokol terbuka (diperkenalkan Anthropic, November 2024) untuk menghubungkan AI ke
+            tools dan data eksternal secara standar — sering disebut <strong>"USB-C untuk AI"</strong>.
+            Satu server MCP (mis. GitHub, database, Figma, browser) bisa dipakai banyak aplikasi AI
+            yang mendukungnya, tanpa integrasi ulang.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">Agent Loop</span>Agent Loop</h4>
+            <p>Siklus kerja agent: <em>rencanakan → eksekusi → amati hasil → perbaiki</em>, berulang
+            sampai tugas selesai atau butuh persetujuanmu. Karena itulah agent bisa "sendiri"
+            mengerjakan tugas besar — dan kenapa kamu tetap perlu memantau.</p>
+          </div>
+          <div class="card tint-amber">
+            <h4><span class="tag">Hallucination</span>Hallucination</h4>
+            <p>Ketika AI mengarang dengan sangat percaya diri: API yang tidak ada, fakta keliru,
+            nama library fiktif. Bukan bug, melainkan sifat model yang memprediksi teks. Obatnya:
+            verifikasi, jalankan kodenya, dan jangan percaya tanpa bukti.</p>
+          </div>
+          <div class="card tint-red">
+            <h4><span class="tag">Auto-accept / Mode YOLO</span>Mode YOLO</h4>
+            <p>Mode di mana semua usulan perubahan agent langsung diterima tanpa review. Seru dan
+            cepat, tapi berisiko: satu prompt ambigu bisa mengubah banyak file sekaligus. Pakai
+            hanya di proyek kecil dengan git bersih, dan selalu review diff.</p>
+          </div>
+          <div class="card">
+            <h4><span class="tag">RAG</span>RAG — Retrieval-Augmented Generation</h4>
+            <p>Teknik "menyuntikkan" data eksternal (dokumen, kode repo, basis pengetahuan) ke dalam
+            konteks model sebelum ia menjawab. Inilah cara AI "membaca" proyekmu tanpa dilatih
+            ulang dari nol.</p>
+          </div>
+        </div>
+
+        <div class="callout info reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M9 12h6M9 16h4"/></svg></span>
+          <p><strong>Bagaimana semuanya terpasang?</strong> <em>Model</em> berpikir → <em>harness</em> memberi
+          tangan (tools) dan aturan main → <em>MCP</em> memperluas tools ke layanan eksternal apa pun →
+          <em>agent loop</em> menggerakkan semuanya sampai tugas selesai. Kalau di sesi tanya-jawab nanti
+          ada istilah yang belum tercakup di sini, itu bahan diskusi yang bagus.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 · PROMPT YANG BAIK ================= -->
+    <section class="materi alt" id="prompt-baik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">04 · Skill Inti</span>
+          <h2>Anatomi Prompt yang Baik</h2>
+          <p class="lead">
+            Di era vibe coding, prompt adalah kode sumber barumu. Prompt yang samar menghasilkan
+            kode yang samar; prompt yang terstruktur menghasilkan kode yang siap pakai.
+          </p>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Formula 5 bahan: P-K-T-B-F</h3>
+        <p class="body-text reveal">
+          Hampir semua prompt yang berhasil memuat lima bahan ini. Tidak harus panjang — yang penting
+          <strong>tidak ada yang hilang</strong>.
+        </p>
+        <div class="formula reveal">
+          <div class="f-step">
+            <span class="f-no">BAHAN 1</span>
+            <h4>Peran</h4>
+            <p>"Kamu adalah senior frontend engineer..." — menentukan kacamata dan standar kualitas jawaban.</p>
+          </div>
+          <div class="f-step">
+            <span class="f-no">BAHAN 2</span>
+            <h4>Konteks</h4>
+            <p>Proyek apa, untuk siapa, teknologi apa, kondisi sekarang seperti apa. Konteks = hasil yang relevan.</p>
+          </div>
+          <div class="f-step">
+            <span class="f-no">BAHAN 3</span>
+            <h4>Tugas</h4>
+            <p>Hasil akhir yang kamu inginkan, sedetail mungkin. Uraikan selangkah demi selangkah bila kompleks.</p>
+          </div>
+          <div class="f-step">
+            <span class="f-no">BAHAN 4</span>
+            <h4>Batasan</h4>
+            <p>Aturan main: boleh dan tidak boleh apa, gaya kode, keamanan, larangan library baru.</p>
+          </div>
+          <div class="f-step">
+            <span class="f-no">BAHAN 5</span>
+            <h4>Format</h4>
+            <p>Bentuk jawaban yang kamu mau: file per file, kode utuh tanpa dipotong, plus checklist pengujian.</p>
+          </div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Sebelum vs sesudah</h3>
+        <div class="compare reveal">
+          <div class="code-block bad">
+            <div class="code-head">
+              <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label r">Prompt lemah</span></span>
+            </div>
+            <pre>Buatkan saya website.</pre>
+          </div>
+          <div class="code-block good">
+            <div class="code-head">
+              <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label g">Prompt kuat</span></span>
+            </div>
+            <pre><span class="tag-line">KONTEKS:</span> Saya pemilik kedai kopi dan ingin memamerkan 6 menu
+unggulan ke pelanggan. Website statis, HTML + CSS + JavaScript
+vanilla, tanpa framework.
+
+<span class="tag-line">TUGAS:</span> Buat halaman index.html berisi hero (nama kedai + tagline),
+grid 6 kartu menu (nama, harga, deskripsi), dan footer.
+
+<span class="tag-line">BATASAN:</span> gaya hangat warna cokelat-krem, responsif mobile,
+gambar boleh placeholder, teks menu harus di-escape.
+
+<span class="tag-line">FORMAT:</span> tampilkan kode lengkap index.html dan style.css.</pre>
+          </div>
+        </div>
+
+        <div class="compare reveal">
+          <div class="code-block bad">
+            <div class="code-head">
+              <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label r">Prompt lemah</span></span>
+            </div>
+            <pre>kok error ya padahal tadi jalan?</pre>
+          </div>
+          <div class="code-block good">
+            <div class="code-head">
+              <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label g">Prompt kuat</span></span>
+            </div>
+            <pre><span class="tag-line">KONTEKS:</span> Fungsi renderPosts() di js/app.js gagal setelah saya
+tambahkan form edit.
+
+<span class="tag-line">TUGAS:</span> Temukan penyebabnya, perbaiki, dan jelaskan kenapa.
+
+<span class="tag-line">EVIDENCE:</span>
+1. Pesan error di console: "Uncaught TypeError: post.map is
+   not a function at renderPosts (app.js:42)"
+2. Kode terkait: <span class="cmt">[tempel fungsi renderPosts dan savePosts]</span>
+3. Yang saya harapkan: daftar post tetap tampil setelah edit.
+
+<span class="tag-line">BATASAN:</span> jangan rombak struktur data; pertahankan nama fungsi.</pre>
+          </div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Delapan kebiasaan prompt yang bagus</h3>
+        <div class="grid grid-4 reveal">
+          <div class="card"><h4>1. Satu percakapan, satu tujuan</h4><p>Jangan menumpuk 5 fitur dalam 1 prompt. Selesaikan satu, uji, lalu lanjut.</p></div>
+          <div class="card"><h4>2. Sebut teknologinya eksplisit</h4><p>"HTML + CSS + JS vanilla, tanpa build step" mencegah AI memaksakan framework yang tak kamu mau.</p></div>
+          <div class="card"><h4>3. Iterasi kecil-kecil</h4><p>Perubahan kecil mudah direview. Perubahan besar sulit dipastikan benar.</p></div>
+          <div class="card"><h4>4. Minta AI bertanya dulu</h4><p>Tambahkan: "Jika ada yang kurang jelas, tanyakan sebelum menulis kode."</p></div>
+          <div class="card"><h4>5. Sertakan bukti saat bug</h4><p>Pesan error utuh, kode terkait, langkah mereproduksi — jangan deskripsi samar.</p></div>
+          <div class="card"><h4>6. Minta penjelasan</h4><p>"Jelaskan pendekatanmu dulu dalam 3-5 kalimat" membuatmu bisa menilai sebelum kode jadi.</p></div>
+          <div class="card"><h4>7. Simpan prompt yang berhasil</h4><p>Bikin catatan pribadi; prompt terbukti = aset yang bisa dipakai ulang dan diadaptasi.</p></div>
+          <div class="card"><h4>8. Definisikan arti "selesai"</h4><p>Sebut kriteria: responsif, lolos input kosong, tidak ada error di console. AI jadi tahu target akhirnya.</p></div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Template prompt serbaguna</h3>
+        <div class="code-block reveal">
+          <div class="code-head">
+            <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> prompt-template.txt</span>
+            <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+          </div>
+          <pre><span class="tag-line">[PERAN]</span>
+Kamu adalah senior web developer yang menulis kode bersih, aman, dan terdokumentasi.
+
+<span class="tag-line">[KONTEKS]</span>
+- Saya sedang membangun: &lt;jelaskan proyek dan siapa penggunanya&gt;
+- Teknologi yang saya pakai: &lt;mis. HTML + CSS + JavaScript vanilla&gt;
+- Kode terkait saat ini: &lt;tempel potongan kode atau sebut nama file&gt;
+
+<span class="tag-line">[TUGAS]</span>
+&lt;Jelaskan hasil akhir yang kamu inginkan. Uraikan bertahap jika kompleks.&gt;
+
+<span class="tag-line">[BATASAN]</span>
+- Jangan menambah library baru tanpa bertanya dulu
+- Pertahankan gaya kode dan struktur yang sudah ada
+- Semua input dari user wajib divalidasi dan di-escape sebelum dirender
+
+<span class="tag-line">[FORMAT OUTPUT]</span>
+- Mulai dengan penjelasan pendekatan (3-5 kalimat)
+- Lalu tampilkan kode lengkap per file, tidak dipotong
+- Akhiri dengan checklist langkah pengujian
+
+<span class="cmt">&lt;PS: jika ada informasi yang kurang, tanyakan dulu sebelum menulis kode&gt;</span></pre>
+        </div>
+        <div class="callout ok reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+          <p><strong>Uji pemahaman cepat:</strong> ambil prompt lemah di atas, tulis ulang versi terbaikmu
+          dengan formula P-K-T-B-F, lalu bandingkan dengan teman di sebelahmu. Prompt terbaik biasanya
+          bukan yang paling panjang — tapi yang paling <em>tidak ada yang bisa disalahartikan</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 · PRAKTIK ================= -->
+    <section class="materi" id="praktik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">05 · Sesi Praktik</span>
+          <h2>Prompt Praktik: Web Showcase Siap Deploy</h2>
+          <p class="lead">
+            Inilah bintang utama workshop. Prompt di bawah menghasilkan website statis lengkap:
+            landing page (hero, product, microblog, footer) + halaman admin CRUD, datanya di
+            localStorage, tetap memperhatikan keamanan, dan langsung bisa di-deploy.
+          </p>
+        </div>
+
+        <div class="hero-meta reveal">
+          <span class="chip">Landing: hero + product + microblog + footer</span>
+          <span class="chip">Admin: CRUD penuh</span>
+          <span class="chip">Data: localStorage</span>
+          <span class="chip">Tanpa build step</span>
+          <span class="chip">Siap GitHub Pages / Netlify / Vercel</span>
+        </div>
+
+        <p class="body-text reveal">
+          Buka assistant AI pilihanmu, tempel prompt ini utuh, lalu pelajari hasilnya. Perhatikan
+          bahwa <strong>keamanan sudah ditulis di dalam prompt</strong> — bukan ditunggu ditambahkan
+          belakangan. Inilah perbedaan prompt "terbiasa" dengan prompt "teknisi".
+        </p>
+
+        <div class="code-block reveal">
+          <div class="code-head">
+            <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> master-prompt.txt — salin seluruh isi ini ke AI Assistant</span>
+            <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+          </div>
+          <pre><span class="tag-line">[PERAN]</span>
+Kamu adalah senior frontend engineer yang ahli membuat website statis yang aman, rapi, dan siap deploy.
+
+<span class="tag-line">[KONTEKS]</span>
+- Saya sedang mengikuti workshop vibe coding dan membangun proyek showcase "Kedai Kode":
+  toko produk digital + microblog sederhana.
+- Ini HANYA demo: tanpa backend, tanpa server, tanpa data nyata dari pengguna.
+- Semua data disimpan di localStorage browser.
+- Saya akan meng-upload hasilnya ke GitHub Pages / Netlify / Vercel sebagai situs statis,
+  jadi hasilnya WAJIB berjalan tanpa proses build apa pun.
+- Pengguna membuka dari laptop dan ponsel.
+
+<span class="tag-line">[TUGAS]</span>
+Buat 2 halaman dengan navigasi dan gaya visual yang konsisten:
+
+1) index.html — landing page berisi 4 bagian berurutan:
+   a. HERO: judul besar, satu kalimat tagline, tombol CTA menuju bagian produk.
+   b. PRODUCT: grid kartu produk (nama, deskripsi singkat, harga dalam Rp,
+      gambar placeholder dari picsum.photos).
+   c. MICROBLOG: 3-5 posting pendek, masing-masing berjudul, tanggal, dan isi 2-3 paragraf.
+   d. FOOTER: tautan sosial dummy dan tahun copyright otomatis dari JavaScript.
+
+2) admin.html — halaman admin sederhana:
+   a. Dua form: kelola produk (nama, deskripsi, harga, URL gambar)
+      dan kelola post microblog (judul, isi, tanggal).
+   b. Satu form dipakai untuk tambah DAN edit: saat tombol Edit ditekan,
+      form terisi data lama dan judul form berubah.
+   c. Tabel daftar data dengan tombol Edit dan Hapus; Hapus wajib melewati konfirmasi.
+   d. CRUD lengkap untuk kedua jenis data: create, read, update, delete.
+
+<span class="tag-line">[PENYIMPANAN — LOCALSTORAGE]</span>
+- Pakai namespace key berversi: "kedaiKode.v1.products" dan "kedaiKode.v1.posts".
+- Tulis satu modul penyimpanan terpusat (js/store.js) dengan fungsi load/save;
+  jangan panggil localStorage langsung dari banyak tempat.
+- Saat localStorage kosong, isi data awal (seed) agar landing page tidak pernah tampil kosong.
+- Bungkus akses localStorage dengan try-catch dan tampilkan pesan ramah jika penyimpanan penuh.
+
+<span class="tag-line">[KEAMANAN]</span>
+- Semua teks yang berasal dari input user WAJIB di-escape sebelum dirender:
+  sediakan fungsi escapeHtml() dan gunakan textContent bila memungkinkan.
+  DILARANG memasang string mentah dari user lewat innerHTML.
+- Validasi kedua form: field wajib diisi, batas panjang karakter, harga harus angka >= 0.
+  Tampilkan pesan error inline di bawah input, bukan alert().
+- Jangan simpan password, token, API key, atau data pribadi apa pun di localStorage —
+  ini demo, bukan brankas.
+- Tambahkan meta Content-Security-Policy yang membatasi sumber script dan tetap
+  mengizinkan gambar dari picsum.photos serta CSS lokal.
+- Beri komentar di kode: halaman admin ini hanya kosmetik demo;
+  untuk production wajib otentikasi di sisi server.
+
+<span class="tag-line">[TEKNIS &amp; KUALITAS]</span>
+- HTML + CSS + JavaScript vanilla. TANPA framework, TANPA npm, TANPA build step.
+- Struktur file: index.html, admin.html, css/style.css, js/store.js, js/app.js,
+  js/admin.js, README.md.
+- Gunakan path RELATIF untuk semua aset (mis. css/style.css, js/app.js) — bukan
+  path berawalan "/" — agar tampil benar di GitHub Pages project site
+  (username.github.io/nama-repo/).
+- Responsif mobile-first; aksesibilitas dasar: label untuk setiap input, alt pada gambar,
+  kontras cukup, semua aksi bisa dioperasikan dari keyboard.
+- Beri komentar singkat pada bagian kode yang penting, terutama yang berkaitan dengan keamanan.
+
+<span class="tag-line">[FORMAT OUTPUT]</span>
+- Mulai dengan penjelasan pendekatan dalam 3-5 kalimat.
+- Tampilkan SETIAP file secara lengkap: jangan dipotong, jangan menulis "..."
+  atau "sisanya sama dengan atas". Satu blok kode per file, nama file ditulis di atasnya.
+- Tutup dengan checklist pengujian 10 butir yang bisa saya jalankan langsung di browser.</pre>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Kenapa prompt ini efektif?</h3>
+        <div class="grid grid-3 reveal">
+          <div class="card">
+            <h4>Struktur P-K-T-B-F lengkap</h4>
+            <p>Peran, konteks, tugas, batasan, format semuanya eksplisit. AI tidak perlu menebak
+            teknologi, skala, atau tujuan — sehingga ruang salah paham menyempit drastis.</p>
+          </div>
+          <div class="card">
+            <h4>Keamanan jadi syarat, bukan bonus</h4>
+            <p>escapeHtml, validasi, CSP, larangan simpan data sensitif — semua ditulis sebelum
+            kode dibuat. Lebih murah mencegah XSS dari prompt daripada menambalnya setelah deploy.</p>
+          </div>
+          <div class="card">
+            <h4>Batasan deploy dari awal</h4>
+            <p>"Tanpa build step", "path relatif", dan tujuan hosting disebut di depan. Ini mencegah
+            hasil yang butuh npm build — yang tidak akan jalan di GitHub Pages tanpa langkah ekstra.</p>
+          </div>
+          <div class="card">
+            <h4>Data demo didefinisikan jelas</h4>
+            <p>Seed data + namespace key berversi membuat demo selalu tampil dan tidak bentrok dengan
+            data lama di browser — trik kecil yang menyelamatkan sesi demo.</p>
+          </div>
+          <div class="card">
+            <h4>Format output anti-potong</h4>
+            <p>"Jangan tulis sisanya sama dengan atas" mencegah kebiasaan buruk AI memotong file,
+            yang justru paling sering bikin hasil gagal jalan saat disalin.</p>
+          </div>
+          <div class="card">
+            <h4>Ada checklist pengujian</h4>
+            <p>Meminta 10 butir uji membuat kamu punya definition of done — dan checklist itu
+            dipakai di Bagian 06 sebelum deploy.</p>
+          </div>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Prompt iterasi: perbaiki dan tambah fitur</h3>
+        <p class="body-text reveal">
+          Hasil pertama jarang sempurna, dan justru di sanalah vibe coding terasa hidup. Gunakan
+          pola-pola ini untuk putaran berikutnya:
+        </p>
+
+        <div class="code-block reveal">
+          <div class="code-head">
+            <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> iterasi-1.txt — tambah fitur</span>
+            <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+          </div>
+          <pre>Bagian PRODUCT di index.html, tambahkan kolom pencarian:
+- Satu input di atas grid produk; saat saya mengetik, kartu produk
+  difilter berdasarkan nama (case-insensitive).
+- Jika tidak ada yang cocok, tampilkan pesan "Produk tidak ditemukan".
+- Pertahankan gaya visual yang sudah ada dan tetap escape semua output.
+- Tampilkan hanya file yang berubah, lengkap, jangan dipotong.</pre>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-head">
+            <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> iterasi-2.txt — perbaiki bug dengan bukti</span>
+            <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+          </div>
+          <pre>Ada bug di admin.html:
+
+EVIDENCE:
+- Langkah: buka admin.html, isi form produk, klik tombol Simpan.
+- Hasil: data tidak tersimpan, muncul di console:
+  "Uncaught TypeError: Cannot read properties of undefined
+   (reading 'push') at saveProduct (admin.js:58)"
+- Diharapkan: produk baru muncul di tabel dan di landing page.
+
+Kode terkait:
+<span class="cmt">[tempel fungsi saveProduct dan fungsi load dari store.js]</span>
+
+Perbaiki, jelaskan penyebabnya dalam 2-3 kalimat, dan jangan ubah
+fungsi lain yang sudah berjalan.</pre>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-head">
+            <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> iterasi-3.txt — poles tampilan</span>
+            <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+          </div>
+          <pre>Di layar lebih kecil dari 480px, judul HERO terpotong dan dua tombol
+CTA menumpuk tanpa jarak. Perbaiki hanya di css/style.css (tambahkan
+media query), jangan sentuh HTML. Tampilkan blok CSS lengkapnya.</pre>
+        </div>
+
+        <div class="callout warn reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+          <p><strong>Aturan main di sesi praktik:</strong> setiap kali hasil AI sudah berjalan dengan benar,
+          simpan salinannya (commit ke git atau minimal folder cadangan) sebelum memulai iterasi berikutnya.
+          Percakapan yang panjang membuat context window terpotong — dengan salinan yang baik, kamu
+          bisa memulai percakapan baru dengan aman kapan pun.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 · KEAMANAN ================= -->
+    <section class="materi alt" id="keamanan">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">06 · Wajib Dipahami</span>
+          <h2>Keamanan pada Pengembangan Vibe Coding</h2>
+          <p class="lead">
+            AI menulis kode yang <em>terlihat</em> benar — tidak selalu benar, dan jarang aman secara
+            default. Dalam vibe coding, tanggung jawab penuh atas kode yang diterbitkan tetap berada
+            di tanganmu. Bagian ini membahas risiko yang paling sering muncul di web statis, lengkap
+            dengan contoh kodenya.
+          </p>
+        </div>
+
+        <div class="callout danger reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <p><strong>Prinsip dasar:</strong> "AI yang menulis, kamu yang menandatangani." Setiap file
+          yang kamu upload ke GitHub dan deploy ke internet atas namamu — pelajari minimal apa yang
+          dilakukan setiap bagian pentingnya sebelum di-publish.</p>
+        </div>
+
+        <!-- 1 XSS -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">1</span>
+            <h4>XSS — Cross-Site Scripting <span class="v-sub">risiko #1 di aplikasi yang merender input user</span></h4>
+          </div>
+          <p class="body-text">
+            Admin page kita memasukkan teks produk/post ke localStorage, lalu landing page
+            merendernya. Kalau teks itu dipasang <strong>mentah lewat innerHTML</strong>, siapa pun
+            yang bisa mengisi form bisa menyisipkan script — termasuk di halaman yang sudah kamu
+            publish ke internet. Ini vektor serangan paling klasik dan paling sering dihasilkan AI.
+          </p>
+          <div class="compare">
+            <div class="code-block bad">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label r">Rentan</span> — innerHTML mentah</span>
+              </div>
+              <pre><span class="cmt">// Seseorang mengisi nama produk dengan:</span>
+<span class="cmt">// &lt;img src=x onerror="alert(document.cookie)"&gt;</span>
+
+list.innerHTML = products.map(p =&gt;
+  `&lt;h3&gt;${p.name}&lt;/h3&gt;`           <span class="cmt">// string mentah!</span>
+).join("");</pre>
+            </div>
+            <div class="code-block good">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label g">Aman</span> — escape + textContent</span>
+              </div>
+              <pre><span class="kw">function</span> <span class="fn">escapeHtml</span>(s) {
+  <span class="kw">const</span> d = document.<span class="fn">createElement</span>("div");
+  d.textContent = s;              <span class="cmt">// browser yang escape</span>
+  <span class="kw">return</span> d.innerHTML;
+}
+
+h3.textContent = p.name;          <span class="cmt">// paling aman</span>
+<span class="cmt">// atau: h3.innerHTML = escapeHtml(p.name);</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 secrets -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">2</span>
+            <h4>API Key &amp; Secret Bocor di Sisi Klien <span class="v-sub">website statis = semua file bisa dibaca siapa pun</span></h4>
+          </div>
+          <p class="body-text">
+            Web statis tidak punya "bagian dalam": <code>View Source</code> memperlihatkan seluruh
+            HTML dan JS. Menaruh API key di file frontend sama saja dengan menempelkan password di
+            pintu depan. AI sering dengan santai menulis <code>const API_KEY = "sk-..."</code> —
+            jangan biarkan itu lolos.
+          </p>
+          <div class="compare">
+            <div class="code-block bad">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label r">Rentan</span></span>
+              </div>
+              <pre><span class="cmt">// app.js — terbaca semua pengunjung!</span>
+<span class="kw">const</span> API_KEY = <span class="str">"sk-live-abc123..."</span>;
+<span class="fn">fetch</span>("https://api.example.com/v1/data", {
+  headers: { Authorization: <span class="str">"Bearer "</span> + API_KEY }
+});</pre>
+            </div>
+            <div class="code-block good">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label g">Aman</span></span>
+              </div>
+              <pre><span class="cmt">// Frontend memanggil fungsi serverless di Vercel/Netlify;</span>
+<span class="cmt">// key disimpan sebagai environment variable di platform,</span>
+<span class="cmt">// tidak pernah dikirim ke browser.</span>
+
+<span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>("/api/data");
+<span class="cmt">// Vercel/Netlify menyuntikkan API_KEY dari env var.</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 localStorage -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">3</span>
+            <h4>localStorage Bukan Brankas <span class="v-sub">bisa dibaca &amp; diubah lewat DevTools</span></h4>
+          </div>
+          <p class="body-text">
+            localStorage adalah penyimpanan perangkat yang <strong>tidak terenkripsi dan bebas diakses</strong>
+            oleh siapa pun yang buka DevTools di perangkat itu, ditambah semua script yang jalan di
+            halamanmu. Karena itu untuk showcase ia pas — tetapi aturan mainnya tegas:
+          </p>
+          <div class="grid grid-2">
+            <div class="card tint-green">
+              <h4>Boleh di localStorage (demo/showcase)</h4>
+              <ul>
+                <li>Data dummy: nama produk, harga, isi microblog</li>
+                <li>Preferensi tampilan: tema gelap, urutan sort</li>
+                <li>Status UI sederhana: checklist, halaman terakhir dibuka</li>
+              </ul>
+            </div>
+            <div class="card tint-red">
+              <h4>Jangan pernah di localStorage</h4>
+              <ul>
+                <li>Password, token sesi, API key</li>
+                <li>Data pribadi asli pengguna (NIK, alamat, kartu)</li>
+                <li>Data yang menyebabkan kerugian bila dimanipulasi</li>
+              </ul>
+            </div>
+          </div>
+          <p class="body-text">
+            Tambahan penting: <strong>validasi ulang data saat dibaca.</strong> Isi localStorage bisa
+            diedit manual — pastikan aplikasi tetap waras ketika menemukan data yang aneh (bukan array,
+            harga berupa string, field hilang). Modul penyimpanan terpusat di master prompt kita
+            memang sengaja dirancang untuk itu.
+          </p>
+        </div>
+
+        <!-- 4 admin kosmetik -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">4</span>
+            <h4>Halaman "Admin" Frontend Hanya Kosmetik <span class="v-sub">proteksi client-side bukan keamanan</span></h4>
+          </div>
+          <p class="body-text">
+            Admin page kita tidak ber-password — dan kalau AI menambahkan "login" berupa
+            <code>if (password === "admin123")</code> di JavaScript, itu bukan keamanan: kodenya bisa
+            dibaca dan di-jump. Proteksi sungguhan harus di sisi server (otentikasi, otorisasi,
+            sesi). Untuk demo, admin page terbuka memang wajar — yang wajib hanyalah
+            <strong>menyebutnya dengan jujur sebagai demo</strong> dan tidak menaruh data nyata di dalamnya.
+          </p>
+        </div>
+
+        <!-- 5 injection -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">5</span>
+            <h4>Injection Saat Proyek Punya Backend <span class="v-sub">SQL &amp; command injection</span></h4>
+          </div>
+          <p class="body-text">
+            Begitu vibe coding-mu naik kelas ke aplikasi dengan database, pola rentan ini muncul
+            lagi — kali ini di server:
+          </p>
+          <div class="compare">
+            <div class="code-block bad">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label r">Rentan</span></span>
+              </div>
+              <pre><span class="cmt">// string mentah langsung digabung ke query</span>
+db.<span class="fn">query</span>(
+  <span class="str">"SELECT * FROM users WHERE name = '"</span> + req.body.name + <span class="str">"'"</span>
+);
+<span class="cmt">// input: ' OR 1=1 --  → seluruh tabel bocor</span></pre>
+            </div>
+            <div class="code-block good">
+              <div class="code-head">
+                <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> <span class="code-label g">Aman</span></span>
+              </div>
+              <pre><span class="cmt">// parameterized query — input dianggap data, bukan kode</span>
+db.<span class="fn">query</span>(
+  <span class="str">"SELECT * FROM users WHERE name = ?"</span>,
+  [req.body.name]
+);</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 dependensi -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">6</span>
+            <h4>Dependensi &amp; CDN Tak Dikenal <span class="v-sub">library usang, link fiktif, supply chain</span></h4>
+          </div>
+          <p class="body-text">
+            AI kadang menyarankan library versi lama, URL CDN yang sudah mati, atau — dalam kasus
+            hallucination — <strong>package yang bahkan tidak pernah ada</strong>. Memasang script dari
+            sumber tak dikenal memberi kode itu kekuatan penuh di halamanmu.
+          </p>
+          <div class="grid grid-3">
+            <div class="card"><h4>Kunci versinya</h4><p>Selalu sebut versi eksplisit di URL CDN (mis. <code>@3.4.0</code>), jangan <code>@latest</code>.</p></div>
+            <div class="card"><h4>Verifikasi keberadaan</h4><p>Cek npmjs.com / GitHub sebelum memakai package — jangan percaya nama yang diarang AI.</p></div>
+            <div class="card"><h4>Minimalkan jumlah</h4><p>Untuk demo statis: nol dependensi adalah target terbaik. Semakin sedikit pintu, semakin aman.</p></div>
+          </div>
+        </div>
+
+        <!-- 7 prompt -->
+        <div class="vuln reveal">
+          <div class="vuln-head">
+            <span class="vuln-rank">7</span>
+            <h4>Data Sensitif Masuk ke Prompt <span class="v-sub">prompt = data yang dikirim ke pihak ketiga</span></h4>
+          </div>
+          <p class="body-text">
+            Apa pun yang kamu tempel di chat AI dikirim ke server penyedia. Jangan pernah menempel
+            password, API key produksi, data pelanggan, atau dokumen rahasia ke dalam prompt — juga
+            jangan meminta AI mengintegrasikan layanan yang belum kamu verifikasi. Bila perlu memakai
+            kode nyata sebagai konteks, potong bagian yang mengandung secret dan ganti dengan placeholder.
+          </p>
+        </div>
+
+        <h3 class="sub reveal"><span class="no">//</span>Checklist sebelum deploy</h3>
+        <p class="body-text reveal">
+          Centang satu per satu — <strong>hasil centanganmu tersimpan otomatis di localStorage</strong>
+          (sama seperti konsep yang kita pakai di proyek praktik):
+        </p>
+        <div class="checklist reveal" id="securityChecklist">
+          <div class="check-item">
+            <input type="checkbox" id="ck1" />
+            <span class="check-text"><strong>Semua output dari input user di-escape</strong> — tidak ada string mentah masuk innerHTML.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck2" />
+            <span class="check-text"><strong>Form tervalidasi</strong> — wajib isi, panjang maksimum, tipe data benar, pesan error inline.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck3" />
+            <span class="check-text"><strong>Tidak ada secret di kode</strong> — tidak ada API key/password di HTML, JS, atau localStorage.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck4" />
+            <span class="check-text"><strong>Data di localStorage aman untuk demo</strong> — hanya data dummy, dibaca dengan validasi ulang.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck5" />
+            <span class="check-text"><strong>Meta CSP terpasang</strong> — sumber script &amp; style dibatasi, gambar dari domain yang diizinkan saja.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck6" />
+            <span class="check-text"><strong>Path relatif di semua aset</strong> — supaya tampil benar di GitHub Pages project site.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck7" />
+            <span class="check-text"><strong>Console bersih</strong> — tidak ada error saat halaman dibuka dan saat CRUD dijalankan.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck8" />
+            <span class="check-text"><strong>Sudah dites di HP</strong> — layout mobile tidak rusak, semua tombol bisa ditekan.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck9" />
+            <span class="check-text"><strong>Saya bisa menjelaskan setiap file utama</strong> — minimal apa fungsinya dan bagian kritisnya.</span>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="ck10" />
+            <span class="check-text"><strong>Repo tidak berisi file pribadi</strong> — catatan lokal, credential, atau data nyata tidak ikut ter-upload.</span>
+          </div>
+          <p class="check-progress" id="checkProgress">Progres checklist: 0 / 10 tercentang</p>
+        </div>
+
+        <div class="callout ok reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <p><strong>Anggap checklist ini bagian dari definisi "selesai"</strong> — bukan langkah opsional.
+          Vibe coding yang sehat berjalan cepat <em>karena</em> pemeriksaannya disiplin, bukan meskipun
+          tidak ada pemeriksaan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 · LANGKAH PENGEMBANGAN ================= -->
+    <section class="materi" id="langkah">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">07 · Ekspedisi</span>
+          <h2>Langkah Pengembangan End-to-End</h2>
+          <p class="lead">
+            Dari nol sampai website live — lalu siklus pembaruan yang terus berulang. Ikuti delapan
+            langkah ini berurutan; totalnya sekitar satu jam untuk peserta yang baru pertama kali.
+          </p>
+        </div>
+
+        <div class="flow reveal" aria-label="Alur: prompt, source code, github, deploy, live">
+          <div class="flow-node"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Prompting<small>di AI Agent</small></div>
+          <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+          <div class="flow-node"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>Source Code<small>download / salin</small></div>
+          <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+          <div class="flow-node"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6"/><path d="M18 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M18 12v4a3 3 0 0 1-3 3h-6"/></svg></span>GitHub Repo<small>upload / push</small></div>
+          <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+          <div class="flow-node"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span>Deploy<small>Vercel / Netlify / Pages</small></div>
+          <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+          <div class="flow-node"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Website Live<small>share ke dunia</small></div>
+          <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+          <div class="flow-node loop"><span class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></span>Iterasi<small>kembali ke prompting</small></div>
+        </div>
+
+        <div class="steps">
+          <div class="step-card reveal">
+            <span class="step-no">1</span>
+            <div class="step-body">
+              <h4>Buat Akun GitHub</h4>
+              <span class="step-meta">± 10 menit</span>
+              <ul>
+                <li>Buka <strong>github.com/signup</strong>, daftar dengan email aktif, lalu verifikasi email.</li>
+                <li>Selesaikan setup profil dasar: nama dan username. Username akan muncul di URL proyekmu (<code>github.com/username</code>).</li>
+                <li>Aktifkan 2FA: <strong>Settings → Password and authentication</strong>. Kartu identitas developer-mu harus kuat.</li>
+                <li>Kenapa GitHub? Di sinilah kode-mu tinggal — tempat commit, version history, dan pintu masuk semua platform deploy.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">2</span>
+            <div class="step-body">
+              <h4>Buat Akun Platform Deploy</h4>
+              <span class="step-meta">± 5 menit</span>
+              <ul>
+                <li>Pilih jalur: <strong>Vercel</strong> (vercel.com/signup), <strong>Netlify</strong> (app.netlify.com/signup), atau cukup pakai <strong>GitHub Pages</strong> yang sudah termasuk dalam akun GitHub.</li>
+                <li>Kalau membuat akun Vercel/Netlify, pilih <strong>"Sign up with GitHub"</strong> agar repo langsung terhubung tanpa konfigurasi tambahan.</li>
+                <li>Untuk workshop: pakai paket gratis (free tier) — lebih dari cukup untuk situs statis.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">3</span>
+            <div class="step-body">
+              <h4>Buat Akun AI Assistant</h4>
+              <span class="step-meta">± 5 menit</span>
+              <ul>
+                <li>Daftar di salah satu: <strong>Z.ai</strong>, <strong>chatgpt.com</strong>, <strong>claude.ai</strong>, atau <strong>gemini.google.com</strong>.</li>
+                <li>Akun gratis sudah cukup untuk workshop — perhatikan batas kuota harian dan jangan menghabiskannya untuk eksperimen non-esensial sebelum sesi praktik.</li>
+                <li>Tip: pilih satu sebagai andalan selama workshop supaya kamu hafal cara kerjanya; beralih nanti lebih mudah daripada memulai dua-duanya.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">4</span>
+            <div class="step-body">
+              <h4>Lakukan Prompting</h4>
+              <span class="step-meta">± 20 menit · inti workshop</span>
+              <ul>
+                <li>Buka assistant AI, tempel <strong>master prompt dari Bagian 05</strong> secara utuh.</li>
+                <li>Baca penjelasan pendekatan dari AI <em>sebelum</em> kodenya — jangan langsung salin.</li>
+                <li>Uji hasilnya di browser, catat yang kurang, lalu lakukan <strong>iterasi kecil-kecil</strong> dengan pola prompt iterasi (fitur, bugfix, styling).</li>
+                <li>Kalau jawaban terpotong, minta: <em>"lanjutkan file X dari baris terakhir, tampilkan utuh"</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">5</span>
+            <div class="step-body">
+              <h4>Download Source Code</h4>
+              <span class="step-meta">± 5 menit</span>
+              <ul>
+                <li>Jika agent menyediakan tombol unduh (zip), pakai itu; jika tidak, salin tiap blok kode ke file dengan nama yang persis sama.</li>
+                <li>Struktur akhir harus seperti ini — <strong>index.html wajib di root folder</strong>:</li>
+              </ul>
+              <div class="code-block">
+                <div class="code-head"><span class="code-title"><span class="dots"><i></i><i></i><i></i></span> struktur-proyek</span></div>
+                <pre class="nowrap">kedai-kode/
+├── index.html      <span class="cmt"># landing: hero, product, microblog, footer</span>
+├── admin.html      <span class="cmt"># CRUD produk &amp; post</span>
+├── css/
+│   └── style.css
+├── js/
+│   ├── store.js    <span class="cmt"># modul localStorage terpusat</span>
+│   ├── app.js      <span class="cmt"># render landing</span>
+│   └── admin.js    <span class="cmt"># logika CRUD</span>
+└── README.md</pre>
+              </div>
+              <ul>
+                <li>Uji dulu secara lokal: klik dua kali <code>index.html</code> di file manager — semua bagian harus tampil tanpa error.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">6</span>
+            <div class="step-body">
+              <h4>Upload ke GitHub Repository</h4>
+              <span class="step-meta">± 10 menit</span>
+              <ul>
+                <li><strong>Cara tanpa terminal:</strong> github.com → tombol <strong>New repository</strong> → isi nama (mis. <code>kedai-kode</code>), pilih <strong>Public</strong> → <strong>Create</strong>. Lalu <strong>Add file → Upload files</strong>, seret semua file &amp; folder, tulis pesan commit, klik <strong>Commit changes</strong>.</li>
+                <li><strong>Cara dengan terminal</strong> (dari dalam folder proyek):</li>
+              </ul>
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> terminal</span>
+                  <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
+                </div>
+                <pre class="nowrap"><span class="fn">git</span> init
+<span class="fn">git</span> add .
+<span class="fn">git</span> commit -m <span class="str">"feat: website showcase hasil vibe coding"</span>
+<span class="fn">git</span> branch -M main
+<span class="fn">git</span> remote add origin https://github.com/USERNAME/kedai-kode.git
+<span class="fn">git</span> push -u origin main</pre>
+              </div>
+              <ul>
+                <li>Periksa kembali checklist keamanan butir terakhir: tidak ada file pribadi atau credential yang ikut ter-upload.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">7</span>
+            <div class="step-body">
+              <h4>Deploy ke Internet</h4>
+              <span class="step-meta">± 5 menit · pilih satu jalur</span>
+              <ul>
+                <li><strong>GitHub Pages:</strong> di halaman repo → <strong>Settings → Pages</strong> → Source: <em>Deploy from a branch</em> → Branch: <code>main</code> / folder <code>/ (root)</code> → <strong>Save</strong>. Tunggu 1–2 menit; situs hidup di <code>https://username.github.io/kedai-kode/</code>.</li>
+                <li><strong>Vercel:</strong> dashboard → <strong>Add New… → Project</strong> → Import repo <code>kedai-kode</code> → <strong>Deploy</strong>. Situs statis langsung jalan tanpa konfigurasi; tiap push berikutnya otomatis dideploy ulang.</li>
+                <li><strong>Netlify:</strong> dashboard → <strong>Add new site → Import an existing project</strong> → pilih GitHub → pilih repo → <strong>Deploy</strong>. Sama mudahnya, dengan preview URL untuk setiap commit.</li>
+                <li>Buka URL hasilnya di laptop dan di HP. Selamat — karyamu resmi ada di internet.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card reveal">
+            <span class="step-no">8</span>
+            <div class="step-body">
+              <h4>Iterasi: Ulangi dari Prompting</h4>
+              <span class="step-meta">siklus berulang</span>
+              <ul>
+                <li>Publikasi bukan garis finish — justru mulai siklus: <strong>prompting untuk fitur/perbaikan baru → download/ganti file → upload (commit) ke GitHub → deploy ulang</strong>.</li>
+                <li>Kabar baiknya: di Vercel dan Netlify (juga GitHub Pages), setiap push ke branch utama <strong>otomatis memicu deploy ulang</strong> — kamu tidak perlu menekan tombol apa pun.</li>
+                <li>Latih disiplin: satu iterasi = satu fitur kecil = satu commit. Kalau iterasi besar merusak, kamu selalu bisa kembali ke commit sebelumnya.</li>
+                <li>Contoh rangkaian iterasi lanjutan untuk proyek kita: halaman detail produk → filter harga → mode gelap → ekspor data JSON. Masing-masing satu siklus penuh.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout info reveal">
+          <span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></span>
+          <p><strong>Rumus yang sama untuk proyek berikutnya:</strong> Prompt → Review → Commit → Deploy → Ulangi.
+          Semakin sering kamu memutar siklus ini, semakin pendek jarak antara ide di kepalamu dan
+          produk di internet. Itulah kekuatan sebenarnya dari vibe coding.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site">
+    <div class="container">
+      <div class="foot-inner">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </span>
+            Vibe<span class="alt">Coding</span>&nbsp;Workshop
+          </a>
+          <p class="foot-note">
+            Materi workshop ini adalah halaman statis (HTML + CSS + JavaScript murni) — dibuat dengan
+            pola yang sama seperti yang diajarkan di dalamnya, dan siap di-hosting gratis di
+            GitHub Pages, Netlify, maupun Vercel.
+          </p>
+        </div>
+        <nav class="foot-links" aria-label="Tautan footer">
+          <a href="#apa-itu">Apa itu Vibe Coding</a>
+          <a href="#evolusi">Evolusi Developer</a>
+          <a href="#agent-istilah">AI Agent &amp; Istilah</a>
+          <a href="#prompt-baik">Prompt yang Baik</a>
+          <a href="#praktik">Prompt Praktik</a>
+          <a href="#keamanan">Keamanan</a>
+          <a href="#langkah">Langkah Deploy</a>
+        </nav>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> Vibe Coding Workshop — silakan digandakan, disesuaikan, dan dipakai ulang untuk komunitas. Ingat: AI yang menulis, kamu yang menandatangani.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
