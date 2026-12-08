@@ -28,7 +28,7 @@ proyektor / layar besar:
 | 02 | Evolusi Developer: punch card → AI Agent |
 | 03 | AI Agent & kamus istilah: Model, Token, Context Window, Harness, MCP, Agent Loop, Hallucination, dll. |
 | 04 | Anatomi prompt yang baik (formula P-K-T-B-F) |
-| 05 | Master prompt praktik: landing (hero, product, microblog, footer) + admin CRUD + localStorage |
+| 05 | Master prompt praktik (EN): e-commerce B2C React/Next.js + Three.js — landing lengkap + admin dashboard (login demo, CRUD, localStorage) + siap deploy: vercel.json, netlify.toml, workflow GitHub Pages |
 | 06 | Keamanan vibe coding: XSS, secrets, localStorage, injection, dependensi + checklist interaktif |
 | 07 | Langkah end-to-end: akun GitHub → akun deploy → akun AI → prompting → upload → deploy → iterasi |
 | Mode Slide | 27 slide presentasi yang memuat seluruh bagian di atas dalam versi ringkas |

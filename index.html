@@ -617,26 +617,34 @@ Kamu adalah senior web developer yang menulis kode bersih, aman, dan terdokument
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">05 · Sesi Praktik</span>
-          <h2>Prompt Praktik: Web Showcase Siap Deploy</h2>
+          <h2>Prompt Praktik: E-Commerce Siap Deploy</h2>
           <p class="lead">
-            Inilah bintang utama workshop. Prompt di bawah menghasilkan website statis lengkap:
-            landing page (hero, product, microblog, footer) + halaman admin CRUD, datanya di
-            localStorage, tetap memperhatikan keamanan, dan langsung bisa di-deploy.
+            Inilah bintang utama workshop — kini versi pro. Prompt berbahasa Inggris di bawah
+            menghasilkan <strong>website e-commerce B2C modern, responsif, dan animatif</strong>:
+            landing page lengkap + admin dashboard (login demo, CRUD produk &amp; microblog, data di
+            localStorage) dengan React/Next.js + Three.js, dan <strong>siap deploy ke tiga platform
+            sekaligus</strong> — vercel.json, netlify.toml, dan workflow GitHub Pages ikut
+            dihasilkan. Isi bagian [YOUR ...] sesuai ide bisnismu.
           </p>
         </div>
 
         <div class="hero-meta reveal">
-          <span class="chip">Landing: hero + product + microblog + footer</span>
-          <span class="chip">Admin: CRUD penuh</span>
+          <span class="chip">Landing: hero → footer lengkap</span>
+          <span class="chip">Admin dashboard + login demo</span>
+          <span class="chip">CRUD produk &amp; microblog</span>
           <span class="chip">Data: localStorage</span>
-          <span class="chip">Tanpa build step</span>
-          <span class="chip">Siap GitHub Pages / Netlify / Vercel</span>
+          <span class="chip">React/Next.js + Three.js</span>
+          <span class="chip">WebGPU → fallback WebGL</span>
+          <span class="chip">vercel.json · netlify.toml · GitHub Pages</span>
         </div>
 
         <p class="body-text reveal">
           Buka assistant AI pilihanmu, tempel prompt ini utuh, lalu pelajari hasilnya. Perhatikan
-          bahwa <strong>keamanan sudah ditulis di dalam prompt</strong> — bukan ditunggu ditambahkan
-          belakangan. Inilah perbedaan prompt "terbiasa" dengan prompt "teknisi".
+          bahwa <strong>kejujuran keamanan sudah ditulis di dalam prompt</strong> — login dicatat
+          sebagai demo, bukan autentikasi production — dan <strong>ketiga berkas deploy diminta
+          eksplisit</strong>, sehingga hasilnya langsung bisa dipindah ke Vercel, Netlify, atau
+          GitHub Pages tanpa setup tambahan. Inilah perbedaan prompt "terbiasa" dengan prompt
+          "teknisi".
         </p>
 
         <div class="code-block reveal">
@@ -644,105 +652,192 @@ Kamu adalah senior web developer yang menulis kode bersih, aman, dan terdokument
             <span class="code-title"><span class="dots"><i></i><i></i><i></i></span> master-prompt.txt — salin seluruh isi ini ke AI Assistant</span>
             <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-label">Salin</span></button>
           </div>
-          <pre><span class="tag-line">[PERAN]</span>
-Kamu adalah senior frontend engineer yang ahli membuat website statis yang aman, rapi, dan siap deploy.
+          <pre><span class="tag-line">[ROLE]</span>
+Act as an expert frontend developer and UI/UX designer.
 
-<span class="tag-line">[KONTEKS]</span>
-- Saya sedang mengikuti workshop vibe coding dan membangun proyek showcase "Kedai Kode":
-  toko produk digital + microblog sederhana.
-- Ini HANYA demo: tanpa backend, tanpa server, tanpa data nyata dari pengguna.
-- Semua data disimpan di localStorage browser.
-- Saya akan meng-upload hasilnya ke GitHub Pages / Netlify / Vercel sebagai situs statis,
-  jadi hasilnya WAJIB berjalan tanpa proses build apa pun.
-- Pengguna membuka dari laptop dan ponsel.
+<span class="tag-line">[TASK]</span>
+Build a modern, lightweight, responsive B2C e-commerce website for [YOUR BUSINESS IDEA].
 
-<span class="tag-line">[TUGAS]</span>
-Buat 2 halaman dengan navigasi dan gaya visual yang konsisten:
+<span class="tag-line">[BUSINESS CONCEPT]</span>
+[Describe your product, target audience, and business purpose.]
 
-1) index.html — landing page berisi 4 bagian berurutan:
-   a. HERO: judul besar, satu kalimat tagline, tombol CTA menuju bagian produk.
-   b. PRODUCT: grid kartu produk (nama, deskripsi singkat, harga dalam Rp,
-      gambar placeholder dari picsum.photos).
-   c. MICROBLOG: 3-5 posting pendek, masing-masing berjudul, tanggal, dan isi 2-3 paragraf.
-   d. FOOTER: tautan sosial dummy dan tahun copyright otomatis dari JavaScript.
+<span class="tag-line">[APPLICATION STRUCTURE]</span>
 
-2) admin.html — halaman admin sederhana:
-   a. Dua form: kelola produk (nama, deskripsi, harga, URL gambar)
-      dan kelola post microblog (judul, isi, tanggal).
-   b. Satu form dipakai untuk tambah DAN edit: saat tombol Edit ditekan,
-      form terisi data lama dan judul form berubah.
-   c. Tabel daftar data dengan tombol Edit dan Hapus; Hapus wajib melewati konfirmasi.
-   d. CRUD lengkap untuk kedua jenis data: create, read, update, delete.
+1. Public Landing Page:
+- Hero section
+- About Us
+- Product showcase
+- Microblog / Latest Updates
+- Footer
 
-<span class="tag-line">[PENYIMPANAN — LOCALSTORAGE]</span>
-- Pakai namespace key berversi: "kedaiKode.v1.products" dan "kedaiKode.v1.posts".
-- Tulis satu modul penyimpanan terpusat (js/store.js) dengan fungsi load/save;
-  jangan panggil localStorage langsung dari banyak tempat.
-- Saat localStorage kosong, isi data awal (seed) agar landing page tidak pernah tampil kosong.
-- Bungkus akses localStorage dengan try-catch dan tampilkan pesan ramah jika penyimpanan penuh.
+2. Admin Dashboard:
+- Admin login page
+- Product CRUD (Create, Read, Update, Delete)
+- Microblog CRUD
 
-<span class="tag-line">[KEAMANAN]</span>
-- Semua teks yang berasal dari input user WAJIB di-escape sebelum dirender:
-  sediakan fungsi escapeHtml() dan gunakan textContent bila memungkinkan.
-  DILARANG memasang string mentah dari user lewat innerHTML.
-- Validasi kedua form: field wajib diisi, batas panjang karakter, harga harus angka >= 0.
-  Tampilkan pesan error inline di bawah input, bukan alert().
-- Jangan simpan password, token, API key, atau data pribadi apa pun di localStorage —
-  ini demo, bukan brankas.
-- Tambahkan meta Content-Security-Policy yang membatasi sumber script dan tetap
-  mengizinkan gambar dari picsum.photos serta CSS lokal.
-- Beri komentar di kode: halaman admin ini hanya kosmetik demo;
-  untuk production wajib otentikasi di sisi server.
+<span class="tag-line">[VISUAL STYLE]</span>
 
-<span class="tag-line">[TEKNIS &amp; KUALITAS]</span>
-- HTML + CSS + JavaScript vanilla. TANPA framework, TANPA npm, TANPA build step.
-- Struktur file: index.html, admin.html, css/style.css, js/store.js, js/app.js,
-  js/admin.js, README.md.
-- Gunakan path RELATIF untuk semua aset (mis. css/style.css, js/app.js) — bukan
-  path berawalan "/" — agar tampil benar di GitHub Pages project site
-  (username.github.io/nama-repo/).
-- Responsif mobile-first; aksesibilitas dasar: label untuk setiap input, alt pada gambar,
-  kontras cukup, semua aksi bisa dioperasikan dari keyboard.
-- Beri komentar singkat pada bagian kode yang penting, terutama yang berkaitan dengan keamanan.
+Aesthetic:
+[Describe your desired aesthetic, e.g. clean, modern bento-grid layout with
+generous whitespace.]
 
-<span class="tag-line">[FORMAT OUTPUT]</span>
-- Mulai dengan penjelasan pendekatan dalam 3-5 kalimat.
-- Tampilkan SETIAP file secara lengkap: jangan dipotong, jangan menulis "..."
-  atau "sisanya sama dengan atas". Satu blok kode per file, nama file ditulis di atasnya.
-- Tutup dengan checklist pengujian 10 butir yang bisa saya jalankan langsung di browser.</pre>
+Graphic Motion:
+Create lightweight, scroll-responsive graphic motion from the hero section to
+the footer. Use Three.js and WebGPU where supported, with WebGL fallback.
+Motion should be smooth, purposeful, and optimized for performance.
+
+Color Palette:
+- Background / Base (60%): Cream / Soft Beige (#D3BBA3 or off-white).
+- Secondary / Surface (30%): Olive Green (#8B865C).
+- Accent / Call-to-Action (10%): Terracotta (#D87355).
+- Text / Dark Neutral: Deep Navy / Charcoal (#0F1B36).
+
+Typography:
+[Choose your typography, e.g. Inter for body text and Playfair Display for headings.]
+
+<span class="tag-line">[PUBLIC PAGE SECTIONS]</span>
+
+1. Header:
+- Logo on the left.
+- Three navigation links.
+- One primary CTA button: "[YOUR CTA]".
+
+2. Hero:
+- Clear headline explaining the value proposition within five seconds.
+- Two-sentence subheadline.
+- Primary CTA.
+- Product mockup on the right.
+
+3. Features:
+- Three-column grid.
+- Highlight core benefits.
+- Use concise descriptions.
+
+4. Social Proof:
+- Three realistic sample customer testimonials.
+- Include customer names and roles.
+- Clearly treat these as demonstration content, not verified reviews.
+
+5. Footer:
+- Simple navigation links.
+- Contact information.
+- Copyright information.
+
+<span class="tag-line">[ADMIN DASHBOARD]</span>
+- Provide a login interface.
+- Provide product management.
+- Provide microblog management.
+- Support create, read, update, and delete operations.
+- Make the interface usable without a database connection.
+- Save demonstration data in browser localStorage.
+
+<span class="tag-line">[IMPORTANT]</span>
+The login is for demonstration purposes only.
+Do not present browser-based authentication as production-secure authentication.
+Clearly communicate that limitation.
+
+<span class="tag-line">[CONSTRAINTS]</span>
+- Keep paragraphs under three lines where practical.
+- Ensure mobile responsiveness.
+- Maintain accessible color contrast.
+- Use semantic HTML.
+- Include loading, empty, and error states.
+- Use reusable components.
+- Avoid unnecessary dependencies.
+- Optimize images and animations.
+- Respect reduced-motion preferences.
+- Ensure the website remains functional if WebGPU is unavailable.
+
+<span class="tag-line">[TECHNOLOGY]</span>
+React.js / Next.js.
+TypeScript where appropriate.
+Three.js.
+WebGPU with WebGL fallback.
+
+<span class="tag-line">[PACKAGE MANAGER]</span>
+Use [Bun / npm].
+
+<span class="tag-line">[DEPLOYMENT — READY TO DEPLOY OUT OF THE BOX]</span>
+The project must be deployable to Vercel, Netlify, and GitHub Pages without
+code changes. Include these files in the deliverable:
+
+1. vercel.json
+   - Minimal configuration; let Vercel auto-detect the Next.js framework.
+   - No custom build overrides unless strictly required.
+
+2. netlify.toml
+   - Build command, publish directory, and Node version.
+   - SPA fallback redirect so client-side routes resolve correctly.
+   - Basic security headers (X-Frame-Options, X-Content-Type-Options,
+     Referrer-Policy).
+
+3. GitHub Pages
+   - Configure static export: `output: 'export'` and `images.unoptimized: true`
+     in next.config.
+   - Make the basePath configurable so the site also works on a project site
+     (username.github.io/&lt;repo&gt;/).
+   - Provide .github/workflows/deploy.yml that builds with the chosen package
+     manager and publishes the export output to GitHub Pages.
+   - Keep all Three.js / WebGPU code client-side only (dynamic import,
+     ssr: false) so the static export succeeds.
+
+Document the deployment steps for all three platforms in the README.
+
+<span class="tag-line">[DELIVERABLE]</span>
+Generate a complete, functional project with all necessary source files.
+
+Include:
+- Project structure.
+- Installation instructions.
+- Development instructions.
+- Build instructions.
+- Deployment instructions.
+
+Do not generate only a visual mockup.
+The website must be functional.</pre>
         </div>
 
         <h3 class="sub reveal"><span class="no">//</span>Kenapa prompt ini efektif?</h3>
         <div class="grid grid-3 reveal">
           <div class="card">
-            <h4>Struktur P-K-T-B-F lengkap</h4>
-            <p>Peran, konteks, tugas, batasan, format semuanya eksplisit. AI tidak perlu menebak
-            teknologi, skala, atau tujuan — sehingga ruang salah paham menyempit drastis.</p>
+            <h4>Seksi eksplisit, satu per satu</h4>
+            <p>Peran, konsep bisnis, struktur aplikasi, gaya visual, batasan, hingga deliverable
+            dipisah ke dalam seksi bernama — AI tidak perlu menebak teknologi, skala, atau tujuan.</p>
           </div>
           <div class="card">
             <h4>Keamanan jadi syarat, bukan bonus</h4>
-            <p>escapeHtml, validasi, CSP, larangan simpan data sensitif — semua ditulis sebelum
-            kode dibuat. Lebih murah mencegah XSS dari prompt daripada menambalnya setelah deploy.</p>
+            <p>Login dicatat jujur sebagai demo — bukan autentikasi production — dan testimoni
+            diberi label konten demonstrasi. Batasan kejujuran ditulis sebelum kode dibuat.</p>
           </div>
           <div class="card">
-            <h4>Batasan deploy dari awal</h4>
-            <p>"Tanpa build step", "path relatif", dan tujuan hosting disebut di depan. Ini mencegah
-            hasil yang butuh npm build — yang tidak akan jalan di GitHub Pages tanpa langkah ekstra.</p>
+            <h4>Siap deploy ke tiga platform</h4>
+            <p>vercel.json, netlify.toml, dan workflow GitHub Pages diminta sebagai bagian dari
+            deliverable — hasilnya bisa hidup di hosting mana pun tanpa setup tambahan.</p>
           </div>
           <div class="card">
-            <h4>Data demo didefinisikan jelas</h4>
-            <p>Seed data + namespace key berversi membuat demo selalu tampil dan tidak bentrok dengan
-            data lama di browser — trik kecil yang menyelamatkan sesi demo.</p>
+            <h4>Palet &amp; motion terukur</h4>
+            <p>Warna dibagi proporsi 60-30-10 lengkap dengan kode hex; motion WebGPU wajib punya
+            fallback WebGL dan menghormati preferensi reduced-motion.</p>
+          </div>
+          <div class="card">
+            <h4>Konten demo diberi label jelas</h4>
+            <p>Data demonstrasi disimpan di localStorage dan diumumkan sebagai demo — hasil
+            pertama pantas didemokan tanpa menyesatkan siapa pun.</p>
+          </div>
+          <div class="card">
+            <h4>States lengkap sejak awal</h4>
+            <p>Loading, empty, dan error state wajib ada, plus kontras aksesibel, HTML semantik,
+            dan komponen reusable — definition of done tertulis di dalam prompt.</p>
           </div>
           <div class="card">
             <h4>Format output anti-potong</h4>
-            <p>"Jangan tulis sisanya sama dengan atas" mencegah kebiasaan buruk AI memotong file,
-            yang justru paling sering bikin hasil gagal jalan saat disalin.</p>
+            <p>Deliverable menuntut proyek fungsional lengkap: struktur, instruksi install,
+            dev, build, dan deploy — bukan sekadar mockup visual atau potongan kode.</p>
           </div>
           <div class="card">
-            <h4>Ada checklist pengujian</h4>
-            <p>Meminta 10 butir uji membuat kamu punya definition of done — dan checklist itu
-            dipakai di Bagian 06 sebelum deploy.</p>
+            <h4>Placeholder siap kustomisasi</h4>
+            <p>[YOUR BUSINESS IDEA], [YOUR CTA], palet, dan tipografi sengaja dibiarkan sebagai
+            slot kosong — prompt ini template yang dipakai ulang untuk ide bisnis apa pun.</p>
           </div>
         </div>
 
@@ -936,8 +1031,8 @@ h3.textContent = p.name;          <span class="cmt">// paling aman</span>
           <p class="body-text">
             Tambahan penting: <strong>validasi ulang data saat dibaca.</strong> Isi localStorage bisa
             diedit manual — pastikan aplikasi tetap waras ketika menemukan data yang aneh (bukan array,
-            harga berupa string, field hilang). Modul penyimpanan terpusat di master prompt kita
-            memang sengaja dirancang untuk itu.
+            harga berupa string, field hilang). Minta AI menyatukan semua akses localStorage dalam
+            satu modul terpusat dan memvalidasi ulang setiap kali membaca.
           </p>
         </div>
 
@@ -1168,23 +1263,26 @@ db.<span class="fn">query</span>(
               <span class="step-meta">± 5 menit</span>
               <ul>
                 <li>Jika agent menyediakan tombol unduh (zip), pakai itu; jika tidak, salin tiap blok kode ke file dengan nama yang persis sama.</li>
-                <li>Struktur akhir harus seperti ini — <strong>index.html wajib di root folder</strong>:</li>
+                <li>Struktur akhir khas proyek hasil master prompt (Next.js + TypeScript):</li>
               </ul>
               <div class="code-block">
                 <div class="code-head"><span class="code-title"><span class="dots"><i></i><i></i><i></i></span> struktur-proyek</span></div>
-                <pre class="nowrap">kedai-kode/
-├── index.html      <span class="cmt"># landing: hero, product, microblog, footer</span>
-├── admin.html      <span class="cmt"># CRUD produk &amp; post</span>
-├── css/
-│   └── style.css
-├── js/
-│   ├── store.js    <span class="cmt"># modul localStorage terpusat</span>
-│   ├── app.js      <span class="cmt"># render landing</span>
-│   └── admin.js    <span class="cmt"># logika CRUD</span>
+                <pre class="nowrap">ecommerce-demo/
+├── src/
+│   ├── app/        <span class="cmt"># halaman (App Router)</span>
+│   ├── components/ <span class="cmt"># komponen reusable</span>
+│   └── lib/        <span class="cmt"># helper localStorage &amp; validasi</span>
+├── public/         <span class="cmt"># aset gambar &amp; mockup produk</span>
+├── package.json    <span class="cmt"># dependensi + script dev/build</span>
+├── vercel.json     <span class="cmt"># deploy ke Vercel</span>
+├── netlify.toml    <span class="cmt"># deploy ke Netlify</span>
+├── .github/
+│   └── workflows/
+│       └── deploy.yml <span class="cmt"># deploy ke GitHub Pages</span>
 └── README.md</pre>
               </div>
               <ul>
-                <li>Uji dulu secara lokal: klik dua kali <code>index.html</code> di file manager — semua bagian harus tampil tanpa error.</li>
+                <li>Uji dulu secara lokal: jalankan <code>npm install</code> lalu <code>npm run dev</code> (atau <code>bun install</code> / <code>bun dev</code>) — buka <code>http://localhost:3000</code> dan pastikan semua bagian tampil tanpa error di console.</li>
               </ul>
             </div>
           </div>
@@ -1195,7 +1293,7 @@ db.<span class="fn">query</span>(
               <h4>Upload ke GitHub Repository</h4>
               <span class="step-meta">± 10 menit</span>
               <ul>
-                <li><strong>Cara tanpa terminal:</strong> github.com → tombol <strong>New repository</strong> → isi nama (mis. <code>kedai-kode</code>), pilih <strong>Public</strong> → <strong>Create</strong>. Lalu <strong>Add file → Upload files</strong>, seret semua file &amp; folder, tulis pesan commit, klik <strong>Commit changes</strong>.</li>
+                <li><strong>Cara tanpa terminal:</strong> github.com → tombol <strong>New repository</strong> → isi nama (mis. <code>ecommerce-demo</code>), pilih <strong>Public</strong> → <strong>Create</strong>. Lalu <strong>Add file → Upload files</strong>, seret file &amp; folder sumber — tanpa <code>node_modules</code> dan <code>.next</code> — tulis pesan commit, klik <strong>Commit changes</strong>.</li>
                 <li><strong>Cara dengan terminal</strong> (dari dalam folder proyek):</li>
               </ul>
               <div class="code-block">
@@ -1205,9 +1303,9 @@ db.<span class="fn">query</span>(
                 </div>
                 <pre class="nowrap"><span class="fn">git</span> init
 <span class="fn">git</span> add .
-<span class="fn">git</span> commit -m <span class="str">"feat: website showcase hasil vibe coding"</span>
+<span class="fn">git</span> commit -m <span class="str">"feat: e-commerce demo hasil vibe coding"</span>
 <span class="fn">git</span> branch -M main
-<span class="fn">git</span> remote add origin https://github.com/USERNAME/kedai-kode.git
+<span class="fn">git</span> remote add origin https://github.com/USERNAME/ecommerce-demo.git
 <span class="fn">git</span> push -u origin main</pre>
               </div>
               <ul>
@@ -1222,9 +1320,9 @@ db.<span class="fn">query</span>(
               <h4>Deploy ke Internet</h4>
               <span class="step-meta">± 5 menit · pilih satu jalur</span>
               <ul>
-                <li><strong>GitHub Pages:</strong> di halaman repo → <strong>Settings → Pages</strong> → Source: <em>Deploy from a branch</em> → Branch: <code>main</code> / folder <code>/ (root)</code> → <strong>Save</strong>. Tunggu 1–2 menit; situs hidup di <code>https://username.github.io/kedai-kode/</code>.</li>
-                <li><strong>Vercel:</strong> dashboard → <strong>Add New… → Project</strong> → Import repo <code>kedai-kode</code> → <strong>Deploy</strong>. Situs statis langsung jalan tanpa konfigurasi; tiap push berikutnya otomatis dideploy ulang.</li>
-                <li><strong>Netlify:</strong> dashboard → <strong>Add new site → Import an existing project</strong> → pilih GitHub → pilih repo → <strong>Deploy</strong>. Sama mudahnya, dengan preview URL untuk setiap commit.</li>
+                <li><strong>Vercel:</strong> dashboard → <strong>Add New… → Project</strong> → Import repo <code>ecommerce-demo</code> → <strong>Deploy</strong>. Berkas <code>vercel.json</code> dari master prompt membuatnya jalan tanpa konfigurasi; tiap push berikutnya otomatis dideploy ulang.</li>
+                <li><strong>Netlify:</strong> dashboard → <strong>Add new site → Import an existing project</strong> → pilih GitHub → pilih repo → <strong>Deploy</strong>. Berkas <code>netlify.toml</code> mengatur build, redirect, dan security header secara otomatis; ada preview URL untuk setiap commit.</li>
+                <li><strong>GitHub Pages:</strong> proyek Next.js perlu static export — sudah disiapkan lewat workflow bawaan master prompt: di repo → <strong>Settings → Pages</strong> → Source: <em>GitHub Actions</em>, lalu <code>.github/workflows/deploy.yml</code> akan build &amp; publish otomatis tiap push. Situs hidup di <code>https://username.github.io/ecommerce-demo/</code>.</li>
                 <li>Buka URL hasilnya di laptop dan di HP. Selamat — karyamu resmi ada di internet.</li>
               </ul>
             </div>

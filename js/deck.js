@@ -326,35 +326,37 @@
     /* ---- 17. Master prompt: showcase ---- */
     {
       k: "05 · Sesi Praktik",
-      t: "Master Prompt: Web Showcase Siap Deploy",
+      t: "Master Prompt: E-Commerce Siap Deploy",
       html:
         '<div class="kicker">05 · Sesi Praktik</div>' +
-        '<h2>Master Prompt: <span class="grad-text">Web Showcase</span> Siap Deploy</h2>' +
-        '<p class="lead">Satu prompt utuh → website lengkap + halaman admin.</p>' +
+        '<h2>Master Prompt: <span class="grad-text">E-Commerce</span> Siap Deploy</h2>' +
+        '<p class="lead">Satu prompt utuh (EN) → e-commerce B2C modern + admin dashboard, siap deploy 3 platform.</p>' +
         '<div class="hero-meta">' +
-          '<span class="chip">Landing 4 bagian</span>' +
-          '<span class="chip">Admin CRUD</span>' +
-          '<span class="chip">localStorage</span>' +
-          '<span class="chip">Tanpa build step</span>' +
+          '<span class="chip">Landing lengkap</span>' +
+          '<span class="chip">Admin + login demo</span>' +
+          '<span class="chip">CRUD + localStorage</span>' +
+          '<span class="chip">React/Next.js + Three.js</span>' +
+          '<span class="chip">Deploy 3 platform</span>' +
         '</div>' +
         '<div class="grid grid-2">' +
-          '<div class="card"><h4>index.html — Landing</h4><ul>' +
-            '<li><strong>HERO</strong>: judul besar + tagline + tombol CTA</li>' +
-            '<li><strong>PRODUCT</strong>: grid kartu (nama, deskripsi, harga Rp, gambar)</li>' +
-            '<li><strong>MICROBLOG</strong>: 3–5 post pendek</li>' +
-            '<li><strong>FOOTER</strong>: tautan sosial + tahun otomatis</li>' +
+          '<div class="card"><h4>Landing — Public Page</h4><ul>' +
+            '<li><strong>Header + Hero</strong>: nilai produk jelas dalam 5 detik + CTA</li>' +
+            '<li><strong>About + Product showcase</strong>: etalase produk inti</li>' +
+            '<li><strong>Features + Social proof</strong>: 3 testimoni berlabel demo</li>' +
+            '<li><strong>Microblog + Footer</strong>: update terbaru + kontak</li>' +
           '</ul></div>' +
-          '<div class="card tint-violet"><h4>admin.html — Admin</h4><ul>' +
-            '<li>Dua form: kelola produk &amp; kelola post</li>' +
-            '<li>Satu form untuk tambah DAN edit</li>' +
-            '<li>Tabel + tombol Edit / Hapus (dengan konfirmasi)</li>' +
-            '<li>CRUD lengkap, data di localStorage</li>' +
+          '<div class="card tint-violet"><h4>Admin Dashboard</h4><ul>' +
+            '<li>Halaman login — khusus demonstrasi</li>' +
+            '<li>Manajemen produk: CRUD penuh</li>' +
+            '<li>Manajemen microblog: CRUD penuh</li>' +
+            '<li>Tanpa database: data demo di localStorage</li>' +
           '</ul></div>' +
         '</div>' +
         '<div class="callout info">' +
           '<span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>' +
-          '<p><strong>Keamanan ditulis DI DALAM prompt</strong>: escapeHtml, validasi, CSP, larangan simpan secret — bukan ditunggu ditambahkan belakangan.</p>' +
-        '</div>'
+          '<p><strong>Kejujuran keamanan ditulis DI DALAM prompt</strong>: login = demo, bukan autentikasi production; testimoni = konten demonstrasi, bukan ulasan terverifikasi.</p>' +
+        '</div>' +
+        '<p class="deck-note">Siap deploy: vercel.json + netlify.toml + workflow GitHub Pages ikut dihasilkan; motion WebGPU dengan fallback WebGL &amp; reduced-motion.</p>'
     },
 
     /* ---- 18. Kenapa efektif ---- */
@@ -365,12 +367,12 @@
         '<div class="kicker">05 · Sesi Praktik</div>' +
         '<h2>Kenapa Master Prompt Ini <span class="grad-text">Efektif?</span></h2>' +
         '<div class="grid grid-3">' +
-          '<div class="card"><h4>Struktur P-K-T-B-F lengkap</h4><p>AI tidak perlu menebak teknologi, skala, atau tujuan — ruang salah paham menyempit drastis.</p></div>' +
-          '<div class="card"><h4>Keamanan jadi syarat, bukan bonus</h4><p>Escape, validasi, CSP ditulis sebelum kode dibuat. Lebih murah mencegah dari menambal.</p></div>' +
-          '<div class="card"><h4>Batasan deploy dari awal</h4><p>"Tanpa build step" + "path relatif" — hasil langsung jalan di GitHub Pages tanpa langkah ekstra.</p></div>' +
-          '<div class="card"><h4>Data demo didefinisikan jelas</h4><p>Seed data + namespace key berversi: demo selalu tampil, tidak bentrok data lama.</p></div>' +
-          '<div class="card"><h4>Format output anti-potong</h4><p>"Jangan tulis sisanya sama dengan atas" — file tidak terpotong, hasil tidak gagal jalan.</p></div>' +
-          '<div class="card"><h4>Ada checklist pengujian</h4><p>10 butir uji = definition of done, dipakai lagi di Bagian 06 sebelum deploy.</p></div>' +
+          '<div class="card"><h4>Seksi eksplisit satu per satu</h4><p>Peran, konsep bisnis, struktur, gaya, batasan, deliverable — AI tak perlu menebak teknologi atau tujuan.</p></div>' +
+          '<div class="card"><h4>Keamanan jadi syarat, bukan bonus</h4><p>Login = demo, testimoni = konten demonstrasi: kejujuran ditulis tegas sebelum kode dibuat.</p></div>' +
+          '<div class="card"><h4>Siap deploy 3 platform</h4><p>vercel.json + netlify.toml + workflow GitHub Pages bagian dari deliverable — tanpa setup tambahan.</p></div>' +
+          '<div class="card"><h4>Palet &amp; motion terukur</h4><p>Palet 60-30-10 dengan hex; WebGPU → fallback WebGL, reduced-motion dihormati, situs tetap jalan tanpa WebGPU.</p></div>' +
+          '<div class="card"><h4>States &amp; aksesibilitas wajib</h4><p>Loading, empty, error state + kontras aksesibel + HTML semantik + komponen reusable.</p></div>' +
+          '<div class="card"><h4>Deliverable anti-potong</h4><p>Proyek fungsional lengkap + struktur + instruksi install/dev/build/deploy — bukan mockup visual.</p></div>' +
         '</div>'
     },
 
@@ -530,9 +532,9 @@
         '<div class="kicker">07 · Ekspedisi</div>' +
         '<h2>Langkah 5–8: Upload, Deploy &amp; <span class="grad-text">Iterasi</span></h2>' +
         '<div class="grid grid-2">' +
-          '<div class="card"><h4><span class="tag">± 5 menit</span>5 · Download Source Code</h4><p>Ambil zip atau salin per file. <strong>index.html wajib di root folder</strong> — uji dulu lokal sebelum upload.</p></div>' +
+          '<div class="card"><h4><span class="tag">± 5 menit</span>5 · Download Source Code</h4><p>Ambil zip atau salin per file. Uji lokal: <strong>npm install</strong> → <strong>npm run dev</strong> — semua bagian tampil tanpa error.</p></div>' +
           '<div class="card"><h4><span class="tag">± 10 menit</span>6 · Upload ke GitHub Repo</h4><p><strong>New repository</strong> → Public → <strong>Add file → Upload files</strong> → Commit. Atau lewat terminal: <code>git init · add · commit · push</code>.</p></div>' +
-          '<div class="card"><h4><span class="tag">± 5 menit</span>7 · Deploy ke Internet</h4><p><strong>Pages</strong>: Settings → Pages → main / (root). <strong>Vercel / Netlify</strong>: import repo → Deploy. Situs langsung live.</p></div>' +
+          '<div class="card"><h4><span class="tag">± 5 menit</span>7 · Deploy ke Internet</h4><p><strong>Vercel / Netlify</strong>: import repo → Deploy (vercel.json &amp; netlify.toml sudah disiapkan). <strong>Pages</strong>: Settings → Pages → Source: GitHub Actions (workflow dari master prompt).</p></div>' +
           '<div class="card tint-violet"><h4><span class="tag">siklus berulang</span>8 · Iterasi</h4><p>Prompting baru → commit → deploy ulang (otomatis). Disiplin: satu iterasi = satu fitur = satu commit.</p></div>' +
         '</div>'
     },
