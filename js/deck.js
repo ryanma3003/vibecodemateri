@@ -330,12 +330,13 @@
       html:
         '<div class="kicker">05 · Sesi Praktik</div>' +
         '<h2>Master Prompt: <span class="grad-text">E-Commerce</span> Siap Deploy</h2>' +
-        '<p class="lead">Satu prompt utuh (EN) → e-commerce B2C modern + admin dashboard, siap deploy 3 platform.</p>' +
+        '<p class="lead">Satu prompt utuh (EN) → e-commerce B2C modern + admin dashboard, vanilla JS tanpa build, hasilnya satu ZIP.</p>' +
         '<div class="hero-meta">' +
           '<span class="chip">Landing lengkap</span>' +
           '<span class="chip">Admin + login demo</span>' +
           '<span class="chip">CRUD + localStorage</span>' +
-          '<span class="chip">React/Next.js + Three.js</span>' +
+          '<span class="chip">Vanilla JS + HTML — tanpa build</span>' +
+          '<span class="chip">Hasil: 1 file ZIP</span>' +
           '<span class="chip">Deploy 3 platform</span>' +
         '</div>' +
         '<div class="grid grid-2">' +
@@ -356,7 +357,7 @@
           '<span class="co-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>' +
           '<p><strong>Kejujuran keamanan ditulis DI DALAM prompt</strong>: login = demo, bukan autentikasi production; testimoni = konten demonstrasi, bukan ulasan terverifikasi.</p>' +
         '</div>' +
-        '<p class="deck-note">Siap deploy: vercel.json + netlify.toml + workflow GitHub Pages ikut dihasilkan; motion WebGPU dengan fallback WebGL &amp; reduced-motion.</p>'
+        '<p class="deck-note">Siap deploy: vercel.json + netlify.toml + .nojekyll ikut dihasilkan dan seluruh proyek dikemas 1 ZIP siap drag &amp; drop ke repo; motion WebGPU dengan fallback WebGL &amp; reduced-motion.</p>'
     },
 
     /* ---- 18. Kenapa efektif ---- */
@@ -369,10 +370,10 @@
         '<div class="grid grid-3">' +
           '<div class="card"><h4>Seksi eksplisit satu per satu</h4><p>Peran, konsep bisnis, struktur, gaya, batasan, deliverable — AI tak perlu menebak teknologi atau tujuan.</p></div>' +
           '<div class="card"><h4>Keamanan jadi syarat, bukan bonus</h4><p>Login = demo, testimoni = konten demonstrasi: kejujuran ditulis tegas sebelum kode dibuat.</p></div>' +
-          '<div class="card"><h4>Siap deploy 3 platform</h4><p>vercel.json + netlify.toml + workflow GitHub Pages bagian dari deliverable — tanpa setup tambahan.</p></div>' +
+          '<div class="card"><h4>Siap deploy 3 platform</h4><p>vercel.json + netlify.toml + .nojekyll bagian dari deliverable — tanpa setup tambahan.</p></div>' +
           '<div class="card"><h4>Palet &amp; motion terukur</h4><p>Palet 60-30-10 dengan hex; WebGPU → fallback WebGL, reduced-motion dihormati, situs tetap jalan tanpa WebGPU.</p></div>' +
           '<div class="card"><h4>States &amp; aksesibilitas wajib</h4><p>Loading, empty, error state + kontras aksesibel + HTML semantik + komponen reusable.</p></div>' +
-          '<div class="card"><h4>Deliverable anti-potong</h4><p>Proyek fungsional lengkap + struktur + instruksi install/dev/build/deploy — bukan mockup visual.</p></div>' +
+          '<div class="card"><h4>Output 1 ZIP anti-potong</h4><p>Proyek vanilla JS fungsional lengkap dalam satu ZIP siap drag &amp; drop ke repo — bukan mockup visual.</p></div>' +
         '</div>'
     },
 
@@ -532,9 +533,9 @@
         '<div class="kicker">07 · Ekspedisi</div>' +
         '<h2>Langkah 5–8: Upload, Deploy &amp; <span class="grad-text">Iterasi</span></h2>' +
         '<div class="grid grid-2">' +
-          '<div class="card"><h4><span class="tag">± 5 menit</span>5 · Download Source Code</h4><p>Ambil zip atau salin per file. Uji lokal: <strong>npm install</strong> → <strong>npm run dev</strong> — semua bagian tampil tanpa error.</p></div>' +
-          '<div class="card"><h4><span class="tag">± 10 menit</span>6 · Upload ke GitHub Repo</h4><p><strong>New repository</strong> → Public → <strong>Add file → Upload files</strong> → Commit. Atau lewat terminal: <code>git init · add · commit · push</code>.</p></div>' +
-          '<div class="card"><h4><span class="tag">± 5 menit</span>7 · Deploy ke Internet</h4><p><strong>Vercel / Netlify</strong>: import repo → Deploy (vercel.json &amp; netlify.toml sudah disiapkan). <strong>Pages</strong>: Settings → Pages → Source: GitHub Actions (workflow dari master prompt).</p></div>' +
+          '<div class="card"><h4><span class="tag">± 5 menit</span>5 · Download Source Code</h4><p>Unduh <strong>satu ZIP</strong> hasil generate, ekstrak, uji lokal: klik dua kali <strong>index.html</strong> — semua bagian tampil tanpa error.</p></div>' +
+          '<div class="card"><h4><span class="tag">± 10 menit</span>6 · Upload ke GitHub Repo</h4><p><strong>New repository</strong> → Public → <strong>Add file → Upload files</strong> → <strong>drag &amp; drop isi ZIP</strong> → Commit. Atau lewat terminal: <code>git init · add · commit · push</code>.</p></div>' +
+          '<div class="card"><h4><span class="tag">± 5 menit</span>7 · Deploy ke Internet</h4><p><strong>Vercel / Netlify</strong>: import repo → Deploy (vercel.json &amp; netlify.toml sudah disiapkan). <strong>Pages</strong>: Settings → Pages → <em>Deploy from a branch</em> (main, root) — .nojekyll sudah disiapkan.</p></div>' +
           '<div class="card tint-violet"><h4><span class="tag">siklus berulang</span>8 · Iterasi</h4><p>Prompting baru → commit → deploy ulang (otomatis). Disiplin: satu iterasi = satu fitur = satu commit.</p></div>' +
         '</div>'
     },

@@ -619,12 +619,14 @@ Kamu adalah senior web developer yang menulis kode bersih, aman, dan terdokument
           <span class="kicker">05 · Sesi Praktik</span>
           <h2>Prompt Praktik: E-Commerce Siap Deploy</h2>
           <p class="lead">
-            Inilah bintang utama workshop — kini versi pro. Prompt berbahasa Inggris di bawah
-            menghasilkan <strong>website e-commerce B2C modern, responsif, dan animatif</strong>:
-            landing page lengkap + admin dashboard (login demo, CRUD produk &amp; microblog, data di
-            localStorage) dengan React/Next.js + Three.js, dan <strong>siap deploy ke tiga platform
-            sekaligus</strong> — vercel.json, netlify.toml, dan workflow GitHub Pages ikut
-            dihasilkan. Isi bagian [YOUR ...] sesuai ide bisnismu.
+            Inilah bintang utama workshop — kini versi yang paling mudah dipraktikkan. Prompt
+            berbahasa Inggris di bawah menghasilkan <strong>website e-commerce B2C modern,
+            responsif, dan animatif</strong>: landing page lengkap + admin dashboard (login demo,
+            CRUD produk &amp; microblog, data di localStorage) memakai <strong>vanilla JavaScript
+            + HTML murni tanpa build step</strong>, siap deploy ke tiga platform sekaligus —
+            vercel.json, netlify.toml, dan .nojekyll untuk GitHub Pages ikut dihasilkan — dan
+            <strong>dikemas dalam satu file ZIP siap unduh</strong>. Isi bagian [YOUR ...] sesuai
+            ide bisnismu.
           </p>
         </div>
 
@@ -633,18 +635,21 @@ Kamu adalah senior web developer yang menulis kode bersih, aman, dan terdokument
           <span class="chip">Admin dashboard + login demo</span>
           <span class="chip">CRUD produk &amp; microblog</span>
           <span class="chip">Data: localStorage</span>
-          <span class="chip">React/Next.js + Three.js</span>
+          <span class="chip">Vanilla JS + HTML, tanpa build</span>
           <span class="chip">WebGPU → fallback WebGL</span>
-          <span class="chip">vercel.json · netlify.toml · GitHub Pages</span>
+          <span class="chip">vercel.json · netlify.toml · .nojekyll</span>
+          <span class="chip">Hasil: 1 file ZIP</span>
         </div>
 
         <p class="body-text reveal">
-          Buka assistant AI pilihanmu, tempel prompt ini utuh, lalu pelajari hasilnya. Perhatikan
+          Buka assistant AI pilihanmu, tempel prompt ini utuh, <strong>unduh ZIP hasilnya,
+          ekstrak, lalu drag &amp; drop ke repositori GitHub</strong> — sesederhana itu alurnya,
+          karena tanpa build step tidak ada yang perlu di-install atau di-compile. Perhatikan
           bahwa <strong>kejujuran keamanan sudah ditulis di dalam prompt</strong> — login dicatat
-          sebagai demo, bukan autentikasi production — dan <strong>ketiga berkas deploy diminta
-          eksplisit</strong>, sehingga hasilnya langsung bisa dipindah ke Vercel, Netlify, atau
-          GitHub Pages tanpa setup tambahan. Inilah perbedaan prompt "terbiasa" dengan prompt
-          "teknisi".
+          sebagai demo, bukan autentikasi production — dan <strong>berkas deploy serta perintah
+          pengemasan ZIP diminta eksplisit</strong>, sehingga hasilnya langsung bisa dipindah ke
+          Vercel, Netlify, atau GitHub Pages tanpa setup tambahan. Inilah perbedaan prompt
+          "terbiasa" dengan prompt "teknisi".
         </p>
 
         <div class="code-block reveal">
@@ -749,37 +754,33 @@ Clearly communicate that limitation.
 - Ensure the website remains functional if WebGPU is unavailable.
 
 <span class="tag-line">[TECHNOLOGY]</span>
-React.js / Next.js.
-TypeScript where appropriate.
-Three.js.
-WebGPU with WebGL fallback.
+Vanilla JavaScript (ES6+), HTML5, and CSS3 only.
+No frameworks, no build step.
+Plain files: index.html, admin.html, css/style.css, js/*.js.
+Load Three.js from a CDN with a single script tag — never via npm.
 
 <span class="tag-line">[PACKAGE MANAGER]</span>
-Use [Bun / npm].
+None. No npm install, no build command.
+The site must run by opening index.html directly or via any static server.
 
 <span class="tag-line">[DEPLOYMENT — READY TO DEPLOY OUT OF THE BOX]</span>
 The project must be deployable to Vercel, Netlify, and GitHub Pages without
 code changes. Include these files in the deliverable:
 
 1. vercel.json
-   - Minimal configuration; let Vercel auto-detect the Next.js framework.
-   - No custom build overrides unless strictly required.
+   - Minimal static configuration; no build command.
+   - cleanUrls enabled.
 
 2. netlify.toml
-   - Build command, publish directory, and Node version.
-   - SPA fallback redirect so client-side routes resolve correctly.
-   - Basic security headers (X-Frame-Options, X-Content-Type-Options,
-     Referrer-Policy).
+   - Publish directory pointing to the project root.
+   - No build step; basic security headers included
+     (X-Frame-Options, X-Content-Type-Options, Referrer-Policy).
 
 3. GitHub Pages
-   - Configure static export: `output: 'export'` and `images.unoptimized: true`
-     in next.config.
-   - Make the basePath configurable so the site also works on a project site
+   - Include a .nojekyll file so files are served without Jekyll processing.
+   - Use relative asset paths so the site works on a project site
      (username.github.io/&lt;repo&gt;/).
-   - Provide .github/workflows/deploy.yml that builds with the chosen package
-     manager and publishes the export output to GitHub Pages.
-   - Keep all Three.js / WebGPU code client-side only (dynamic import,
-     ssr: false) so the static export succeeds.
+   - Document the Settings → Pages → "Deploy from a branch" steps.
 
 Document the deployment steps for all three platforms in the README.
 
@@ -788,10 +789,19 @@ Generate a complete, functional project with all necessary source files.
 
 Include:
 - Project structure.
-- Installation instructions.
-- Development instructions.
-- Build instructions.
-- Deployment instructions.
+- Instructions to run locally (open index.html or use any static server).
+- Deployment instructions for Vercel, Netlify, and GitHub Pages.
+
+<span class="tag-line">[ZIP OUTPUT — MANDATORY]</span>
+Package the entire project as ONE downloadable ZIP file (for example
+ecommerce-demo.zip) so it can be downloaded in one click, extracted, then
+drag &amp; dropped straight into a GitHub repository.
+
+The ZIP must contain every file and folder, including vercel.json,
+netlify.toml, and .nojekyll.
+
+If you cannot produce a ZIP file, output every file in full — one code block
+per file with its exact path — so nothing is missing.
 
 Do not generate only a visual mockup.
 The website must be functional.</pre>
@@ -811,8 +821,8 @@ The website must be functional.</pre>
           </div>
           <div class="card">
             <h4>Siap deploy ke tiga platform</h4>
-            <p>vercel.json, netlify.toml, dan workflow GitHub Pages diminta sebagai bagian dari
-            deliverable — hasilnya bisa hidup di hosting mana pun tanpa setup tambahan.</p>
+            <p>vercel.json, netlify.toml, dan .nojekyll diminta sebagai bagian dari deliverable —
+            hasilnya bisa hidup di hosting mana pun tanpa setup tambahan.</p>
           </div>
           <div class="card">
             <h4>Palet &amp; motion terukur</h4>
@@ -830,14 +840,19 @@ The website must be functional.</pre>
             dan komponen reusable — definition of done tertulis di dalam prompt.</p>
           </div>
           <div class="card">
-            <h4>Format output anti-potong</h4>
-            <p>Deliverable menuntut proyek fungsional lengkap: struktur, instruksi install,
-            dev, build, dan deploy — bukan sekadar mockup visual atau potongan kode.</p>
+            <h4>Output satu ZIP siap commit</h4>
+            <p>Deliverable menuntut proyek fungsional lengkap yang dikemas satu ZIP: unduh,
+            ekstrak, drag &amp; drop ke repositori — bukan mockup visual atau potongan kode.</p>
           </div>
           <div class="card">
             <h4>Placeholder siap kustomisasi</h4>
             <p>[YOUR BUSINESS IDEA], [YOUR CTA], palet, dan tipografi sengaja dibiarkan sebagai
             slot kosong — prompt ini template yang dipakai ulang untuk ide bisnis apa pun.</p>
+          </div>
+          <div class="card">
+            <h4>Vanilla JS, drag &amp; drop friendly</h4>
+            <p>Tanpa framework dan tanpa build step: isi ZIP yang diekstrak langsung jadi situs —
+            peserta cukup menyeretnya ke halaman upload GitHub, tanpa install apa pun.</p>
           </div>
         </div>
 
@@ -1262,27 +1277,26 @@ db.<span class="fn">query</span>(
               <h4>Download Source Code</h4>
               <span class="step-meta">± 5 menit</span>
               <ul>
-                <li>Jika agent menyediakan tombol unduh (zip), pakai itu; jika tidak, salin tiap blok kode ke file dengan nama yang persis sama.</li>
-                <li>Struktur akhir khas proyek hasil master prompt (Next.js + TypeScript):</li>
+                <li>Master prompt sudah meminta hasil dalam <strong>satu ZIP</strong> — unduh, ekstrak, lalu uji. Jika agent tidak bisa membuat zip, salin tiap blok kode ke file dengan nama yang persis sama.</li>
+                <li>Struktur akhir khas proyek hasil master prompt (vanilla JS + HTML, tanpa build):</li>
               </ul>
               <div class="code-block">
                 <div class="code-head"><span class="code-title"><span class="dots"><i></i><i></i><i></i></span> struktur-proyek</span></div>
                 <pre class="nowrap">ecommerce-demo/
-├── src/
-│   ├── app/        <span class="cmt"># halaman (App Router)</span>
-│   ├── components/ <span class="cmt"># komponen reusable</span>
-│   └── lib/        <span class="cmt"># helper localStorage &amp; validasi</span>
-├── public/         <span class="cmt"># aset gambar &amp; mockup produk</span>
-├── package.json    <span class="cmt"># dependensi + script dev/build</span>
+├── index.html      <span class="cmt"># landing page publik</span>
+├── admin.html      <span class="cmt"># login + dashboard admin</span>
+├── css/
+│   └── style.css   <span class="cmt"># seluruh styling</span>
+├── js/
+│   ├── app.js      <span class="cmt"># landing: render produk &amp; microblog</span>
+│   └── admin.js    <span class="cmt"># CRUD + localStorage</span>
 ├── vercel.json     <span class="cmt"># deploy ke Vercel</span>
 ├── netlify.toml    <span class="cmt"># deploy ke Netlify</span>
-├── .github/
-│   └── workflows/
-│       └── deploy.yml <span class="cmt"># deploy ke GitHub Pages</span>
-└── README.md</pre>
+├── .nojekyll       <span class="cmt"># GitHub Pages tanpa Jekyll</span>
+└── README.md       <span class="cmt"># cara menjalankan + deploy 3 platform</span></pre>
               </div>
               <ul>
-                <li>Uji dulu secara lokal: jalankan <code>npm install</code> lalu <code>npm run dev</code> (atau <code>bun install</code> / <code>bun dev</code>) — buka <code>http://localhost:3000</code> dan pastikan semua bagian tampil tanpa error di console.</li>
+                <li>Uji dulu secara lokal: cukup <strong>klik dua kali <code>index.html</code></strong> — atau jalankan <code>npx serve</code> / <code>python3 -m http.server</code> — pastikan semua bagian tampil tanpa error di console.</li>
               </ul>
             </div>
           </div>
@@ -1293,7 +1307,7 @@ db.<span class="fn">query</span>(
               <h4>Upload ke GitHub Repository</h4>
               <span class="step-meta">± 10 menit</span>
               <ul>
-                <li><strong>Cara tanpa terminal:</strong> github.com → tombol <strong>New repository</strong> → isi nama (mis. <code>ecommerce-demo</code>), pilih <strong>Public</strong> → <strong>Create</strong>. Lalu <strong>Add file → Upload files</strong>, seret file &amp; folder sumber — tanpa <code>node_modules</code> dan <code>.next</code> — tulis pesan commit, klik <strong>Commit changes</strong>.</li>
+                <li><strong>Cara tanpa terminal (drag &amp; drop):</strong> github.com → tombol <strong>New repository</strong> → isi nama (mis. <code>ecommerce-demo</code>), pilih <strong>Public</strong> → <strong>Create</strong>. Lalu <strong>Add file → Upload files</strong>, seret <em>seluruh isi</em> hasil ekstrak ZIP (index.html, admin.html, css/, js/, vercel.json, netlify.toml, .nojekyll) — tulis pesan commit, klik <strong>Commit changes</strong>.</li>
                 <li><strong>Cara dengan terminal</strong> (dari dalam folder proyek):</li>
               </ul>
               <div class="code-block">
@@ -1320,9 +1334,9 @@ db.<span class="fn">query</span>(
               <h4>Deploy ke Internet</h4>
               <span class="step-meta">± 5 menit · pilih satu jalur</span>
               <ul>
-                <li><strong>Vercel:</strong> dashboard → <strong>Add New… → Project</strong> → Import repo <code>ecommerce-demo</code> → <strong>Deploy</strong>. Berkas <code>vercel.json</code> dari master prompt membuatnya jalan tanpa konfigurasi; tiap push berikutnya otomatis dideploy ulang.</li>
-                <li><strong>Netlify:</strong> dashboard → <strong>Add new site → Import an existing project</strong> → pilih GitHub → pilih repo → <strong>Deploy</strong>. Berkas <code>netlify.toml</code> mengatur build, redirect, dan security header secara otomatis; ada preview URL untuk setiap commit.</li>
-                <li><strong>GitHub Pages:</strong> proyek Next.js perlu static export — sudah disiapkan lewat workflow bawaan master prompt: di repo → <strong>Settings → Pages</strong> → Source: <em>GitHub Actions</em>, lalu <code>.github/workflows/deploy.yml</code> akan build &amp; publish otomatis tiap push. Situs hidup di <code>https://username.github.io/ecommerce-demo/</code>.</li>
+                <li><strong>Vercel:</strong> dashboard → <strong>Add New… → Project</strong> → Import repo <code>ecommerce-demo</code> → <strong>Deploy</strong>. Vercel mendeteksi situs statis — tanpa build — dan <code>vercel.json</code> dari master prompt mengaktifkan cleanUrls; tiap push berikutnya otomatis dideploy ulang.</li>
+                <li><strong>Netlify:</strong> dashboard → <strong>Add new site → Import an existing project</strong> → pilih GitHub → pilih repo → <strong>Deploy</strong>. Berkas <code>netlify.toml</code> mengatur publish directory dan security header secara otomatis; ada preview URL untuk setiap commit.</li>
+                <li><strong>GitHub Pages:</strong> situs statis murni tinggal diaktifkan — repo → <strong>Settings → Pages</strong> → Source: <em>Deploy from a branch</em> → Branch <code>main</code>, folder <code>/(root)</code> → <strong>Save</strong>. Berkas <code>.nojekyll</code> dari master prompt memastikan semua file dilayani apa adanya. Situs hidup di <code>https://username.github.io/ecommerce-demo/</code>.</li>
                 <li>Buka URL hasilnya di laptop dan di HP. Selamat — karyamu resmi ada di internet.</li>
               </ul>
             </div>
